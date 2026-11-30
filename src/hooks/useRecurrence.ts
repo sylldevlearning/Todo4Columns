@@ -4,6 +4,7 @@ import { nextOccurrence } from "../recurrence";
 import { Settings } from "../settings";
 import { resetSteps, stepsOf } from "../steps";
 import { Task } from "../types";
+import { endSession } from "../work";
 
 // « r-next-1794211200000 » : identifiant racine de la série (sans les « -next-… » précédents,
 // pour qu'il ne s'allonge pas) et échéance de l'occurrence terminée
@@ -37,6 +38,9 @@ const nextOccurrenceOf = (task: Task, id: string, now: number, settings: Setting
   progress: null, // occurrence suivante : rien n'est encore fait
 });
 
+// Occurrence suivante : les clés du travail sont retirées (absentes, comme une tâche neuve)
+const withoutWork = ({ startedAt: _s, timeSpent: _t, ...task }: Task): Task => task;
+
 // Termine une tâche dans une liste (date de fin pour le bilan). Récurrente : crée l'occurrence
 // suivante, avec un identifiant tiré de la tâche d'origine et de l'échéance terminée : deux
 // téléphones qui terminent la même occurrence créent la même suivante (une seule après
@@ -50,9 +54,10 @@ export function markDoneIn(prev: Task[], id: string, now: number, settings: Sett
   const spawnId = recurring ? nextOccurrenceId(task) : null;
   // Déjà reçue d'un autre téléphone : pas de doublon
   const exists = spawnId !== null && prev.some((t) => t.id === spawnId);
-  const spawn = recurring && !exists ? nextOccurrenceOf(task, spawnId!, now, settings) : null;
+  const spawn = recurring && !exists ? withoutWork(nextOccurrenceOf(task, spawnId!, now, settings)) : null;
+  // En cours : la séance s'arrête, son temps est gardé
   const done: Task = {
-    ...task,
+    ...endSession(task, now),
     isDone: true,
     completedAt: now,
     updatedAt: now,

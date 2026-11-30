@@ -68,6 +68,8 @@ const ACTION_NAMES = [
   "unarchiveTask",
   "archiveTask",
   "setWeekPriorities",
+  "startTask",
+  "stopTask",
   "undoEscalation",
   "dismissEscalation",
   "replaceAll",

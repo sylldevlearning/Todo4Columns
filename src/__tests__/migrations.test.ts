@@ -211,8 +211,8 @@ describe("parseStoredTasks", () => {
     tasks[0].progress = 40;
     const json = serializeTasks(tasks);
 
-    expect(JSON.parse(json).schemaVersion).toBe(8);
-    expect(parseStoredTasks(json, NOW)).toEqual({ tasks, fromVersion: 8 });
+    expect(JSON.parse(json).schemaVersion).toBe(9);
+    expect(parseStoredTasks(json, NOW)).toEqual({ tasks, fromVersion: 9 });
   });
 
   it("v7 → v8 : avancement absent, null ; valeurs lues ramenées au pas de 10 entre 0 et 100", () => {

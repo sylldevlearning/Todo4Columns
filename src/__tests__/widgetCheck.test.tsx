@@ -108,7 +108,7 @@ describe("3. données dans un ancien format", () => {
     await AsyncStorage.setItem(STORAGE_KEY, v7);
     expect(await checkFromWidget({ taskId: "t", stepId: null }, fakeNotifier().notifier)).toBe("saved");
     expect(await AsyncStorage.getItem(backupKeyFor(7))).toBe(v7);
-    expect(JSON.parse((await AsyncStorage.getItem(STORAGE_KEY))!).schemaVersion).toBe(8);
+    expect(JSON.parse((await AsyncStorage.getItem(STORAGE_KEY))!).schemaVersion).toBe(9);
   });
 
   it("contenu illisible : rien n'est écrit", async () => {

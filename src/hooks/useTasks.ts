@@ -24,6 +24,7 @@ import {
 import { waitForFirstSync } from "../sync/firstSync";
 import { EMPTY_SYNC_DATA, mergeData, modifiedAtOf, SyncData, taskContent } from "../sync/merge";
 import { Category, ReminderFields, Task, TaskStep } from "../types";
+import { pauseIn, startIn } from "../work";
 import { newId } from "./newId";
 import { useCompletionLog } from "./useCompletionLog";
 import { useEscalation } from "./useEscalation";
@@ -412,6 +413,19 @@ export function useTasks(
     );
   };
 
+  // « Commencer » : la tâche passe en cours, l'éventuelle autre tâche en cours est mise en pause
+  // (l'écran a d'abord demandé où elle en était : stopTask)
+  const startTask = (id: string) => {
+    const now = Date.now();
+    setTasks((prev) => startIn(prev, id, now));
+  };
+
+  // « J'arrête ici » : fin de la séance (temps cumulé) et avancement enregistré
+  const stopTask = (id: string, progress?: number) => {
+    const now = Date.now();
+    setTasks((prev) => pauseIn(prev, id, now, progress));
+  };
+
   return {
     tasks,
     isLoaded,
@@ -438,6 +452,8 @@ export function useTasks(
     unarchiveTask,
     archiveTask,
     setWeekPriorities,
+    startTask,
+    stopTask,
     startTimer,
     toggleStep,
     completeStep,

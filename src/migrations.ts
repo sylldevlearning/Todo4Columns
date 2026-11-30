@@ -3,6 +3,7 @@ import { CATEGORY_KEYS, isRecord } from "./guards";
 import { parseProgress } from "./progress";
 import { parseRecurrence } from "./recurrence";
 import { parseSteps } from "./steps";
+import { parseStartedAt, parseTimeSpent } from "./work";
 import { Category, Task } from "./types";
 
 // Version du format enregistré sous la clé TASKS_4COLS
@@ -14,7 +15,8 @@ import { Category, Task } from "./types";
 // v6 : ajout de recurrence, nextOccurrenceId et escalationSkippedFor
 // v7 : ajout de steps (étapes, vide par défaut)
 // v8 : ajout de progress (avancement réglé à la main, null par défaut)
-export const TASKS_SCHEMA_VERSION = 8;
+// v9 : ajout de startedAt et timeSpent (tâche en cours et temps passé, facultatifs)
+export const TASKS_SCHEMA_VERSION = 9;
 
 export interface StoredTasks {
   schemaVersion: typeof TASKS_SCHEMA_VERSION;
@@ -103,6 +105,9 @@ export function normalizeTask(
     progress: parseProgress(raw.progress),
     // Absente avant la 1.6 (même schéma v8) : calculée au besoin, jamais inventée ici
     ...(numberOrNull(raw.modifiedAt) !== null ? { modifiedAt: numberOrNull(raw.modifiedAt)! } : {}),
+    // Absents avant la v9 : pas en cours, aucun temps passé (clés gardées absentes)
+    ...(parseStartedAt(raw.startedAt) !== null && !isDone ? { startedAt: parseStartedAt(raw.startedAt)! } : {}),
+    ...(parseTimeSpent(raw.timeSpent) > 0 ? { timeSpent: parseTimeSpent(raw.timeSpent) } : {}),
   };
 }
 
