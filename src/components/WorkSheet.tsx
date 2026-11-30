@@ -10,7 +10,8 @@ import { isAutoProgress, PROGRESS_VALUES, taskProgress } from "../progress";
 import { useTaskActions, useTasksSelector } from "../store/TasksContext";
 import { colors, fonts, TOUCH_SIZE, themedStyles, useScheme, withAlpha } from "../theme";
 import { choiceFromProgress, progressFromChoice, ProgressSide, timeSpentOf } from "../work";
-import { closeWorkSheet, useStopRequest } from "../workControl";
+import { Task } from "../types";
+import { closeWorkSheet, StopRequest, useStopRequest } from "../workControl";
 import { formatTimeSpent } from "./WorkBadge";
 
 // Feuille « Où en es-tu ? » : « J'arrête ici » met la tâche en pause avec son avancement, donné en
@@ -22,22 +23,6 @@ export default function WorkSheet() {
   useLanguage();
   const request = useStopRequest();
   const task = useTasksSelector(({ tasks }) => (request ? tasks.find((x) => x.id === request.taskId) : undefined));
-  const nextTitle = useTasksSelector(({ tasks }) =>
-    request?.thenStart ? tasks.find((x) => x.id === request.thenStart)?.title ?? null : null
-  );
-  const { stopTask, startTask, completeTask } = useTaskActions();
-  const { celebrate } = useCelebration();
-  const insets = useSafeAreaInsets();
-  const now = useNow();
-  const [side, setSide] = useState<ProgressSide>("done");
-  const [progress, setProgress] = useState(0);
-
-  // Nouvelle demande : on repart de l'avancement enregistré, côté « J'en ai fait… »
-  const taskId = request?.taskId ?? null;
-  useEffect(() => {
-    setSide("done");
-    setProgress(task ? taskProgress(task) ?? 0 : 0);
-  }, [taskId]);
 
   // Tâche supprimée ou terminée entre-temps : la feuille se ferme
   const gone = request !== null && (!task || task.isDone);
@@ -45,6 +30,21 @@ export default function WorkSheet() {
     if (gone) closeWorkSheet();
   }, [gone]);
   if (!request || !task || task.isDone) return null;
+  // Monté à chaque ouverture : heure et avancement relus à ce moment
+  return <Sheet key={`${request.taskId}-${request.thenStart}`} request={request} task={task} />;
+}
+
+function Sheet({ request, task }: { request: StopRequest; task: Task }) {
+  const nextTitle = useTasksSelector(({ tasks }) =>
+    request.thenStart ? tasks.find((x) => x.id === request.thenStart)?.title ?? null : null
+  );
+  const { stopTask, startTask, completeTask } = useTaskActions();
+  const { celebrate } = useCelebration();
+  const insets = useSafeAreaInsets();
+  const now = useNow();
+  // On repart de l'avancement enregistré, côté « J'en ai fait… »
+  const [side, setSide] = useState<ProgressSide>("done");
+  const [progress, setProgress] = useState(() => taskProgress(task) ?? 0);
 
   const category = CATEGORY_BY_KEY[task.category];
   const auto = isAutoProgress(task);
