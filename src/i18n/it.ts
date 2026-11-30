@@ -236,6 +236,11 @@ export const itIT: Translations = {
     appearanceAuto: "Automatico",
     appearanceLight: "Chiaro",
     appearanceDark: "Scuro",
+    confirmDone: "Completare un'attività",
+    confirmDoneHint: "Scorrere verso destra completa sempre subito.",
+    confirmDouble: "Doppio tocco",
+    confirmDialog: "Finestra di conferma",
+    confirmSingle: "Tocco singolo",
     languageAuto: "Automatica (lingua del telefono)",
   },
 
@@ -388,6 +393,16 @@ export const itIT: Translations = {
         title: "Lingua",
         body: "«Automatica» segue la lingua del telefono, oppure l'inglese se DoFirst non è tradotta in quella lingua. Scegli una lingua per usarla sempre: tutto cambia subito, notifiche comprese. I titoli delle tue attività non vengono tradotti.",
         example: "su un telefono in svedese, l'app compare in inglese; scegli «Italiano» per tenerla in italiano.",
+      },
+      work: {
+        title: "Iniziare un'attività",
+        body: "«Inizia» mette l'attività in corso: un badge lo mostra sulla sua scheda e nella matrice, e il tempo impiegato viene contato, anche con l'app chiusa. C'è una sola attività in corso alla volta. «Mi fermo qui» ti chiede a che punto sei, con quello che hai fatto o quello che ti resta, a passi del 10 %, oppure ti lascia completarla.",
+        example: "inizia «Scrivere il rapporto», poi fermati con «Mi resta il 30 %»: la scheda mostra 70 % e il dettaglio il tempo impiegato.",
+      },
+      confirmDone: {
+        title: "Completare un'attività",
+        body: "Per non completare un'attività per sbaglio: con «Doppio tocco» (predefinito), tocca il cerchio, si riempie, poi toccalo di nuovo entro 3 secondi. «Finestra di conferma» ti chiede «Sì» o «No», «Tocco singolo» completa subito. Scorrere verso destra completa sempre subito.",
+        example: "un'attività completata per errore si riapre da «Fatte», in fondo al suo riquadro.",
       },
       appearance: {
         title: "Aspetto",
@@ -674,6 +689,38 @@ export const itIT: Translations = {
     stepUnchecked: "Passaggio non più spuntato",
   },
 
+  // Travail sur une tâche : Commencer, J'arrête ici, temps passé (1.7)
+  work: {
+    start: "Inizia",
+    stop: "Mi fermo qui",
+    startLabel: (title: string) => `Inizia «${title}»`,
+    stopLabel: (title: string) => `Ferma «${title}» qui`,
+    inProgress: "In corso",
+    timeSpent: (duration: string) => `Tempo impiegato: ${duration}`,
+    duration: (hours: number, minutes: number) =>
+      hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`,
+    sheetTitle: "A che punto sei?",
+    done: "Ho fatto…",
+    left: "Mi resta…",
+    save: "Salva",
+    finished: "Fatta",
+    stepsHint: "Con i passaggi, l'avanzamento segue i passaggi spuntati.",
+    switching: (title: string) => `Prima di iniziare «${title}», di' a che punto è l'attività in corso.`,
+    stillTitle: "Ci stai ancora lavorando?",
+    stillBody: (title: string, duration: string) => `«${title}» è in corso da ${duration}.`,
+    stillYes: "Sì, continuo",
+    stillNo: "Mi sono fermato",
+    section: "Lavoro",
+  },
+
+  // Confirmation avant de terminer une tâche (1.7)
+  confirmDone: {
+    title: (title: string) => `Completare «${title}»?`,
+    yes: "Sì",
+    no: "No",
+    again: "Ancora una volta per completare",
+  },
+
   splitModes: {
     label: "Distribuzione",
     consecutive: "Giorni consecutivi",
@@ -821,10 +868,11 @@ export const itIT: Translations = {
     gestures: {
       openQuadrant: "Tocca un riquadro della matrice per vederne le attività.",
       add: "Tocca il pulsante + per creare un'attività. Da un riquadro, gli interruttori sono già impostati per lui.",
-      check: "Tocca il cerchio di un'attività per spuntarla o riaprirla.",
+      check: "Tocca il cerchio di un'attività per completarla: di default, toccalo due volte («Ancora una volta per completare»). Impostazioni › Completare un'attività offre anche una finestra di conferma o un tocco singolo. Toccare il cerchio di un'attività completata la riapre.",
+      start: "«Inizia» (sulla scheda, nel pannello della pressione prolungata o nel dettaglio) mette un'attività in corso e conta il tempo impiegato. «Mi fermo qui» ti chiede a che punto sei.",
       swipeRight: "Scorri un'attività verso destra per completarla.",
       swipeLeft: "Scorri un'attività verso sinistra per eliminarla.",
-      undo: "Dopo un'azione, «Annulla» resta visibile per 5 secondi per tornare indietro.",
+      undo: "Dopo un'azione, «Annulla» resta visibile per 8 secondi per tornare indietro (con uno screen reader, fino all'azione successiva).",
       edit: "Tocca un'attività per modificarla.",
       menu: "Tocca «…» su un'attività per spostarla in un altro riquadro o avviare un timer.",
       waiting: "Un'attività di «Fai» ancora in attesa dopo il promemoria offre «Rimanda 1 h» e «Sposta…».",
@@ -832,7 +880,7 @@ export const itIT: Translations = {
       late: "Superata la scadenza, un'attività di «Pianifica» passa da sola in «Fai», con l'etichetta «In ritardo». «Annulla» la rimette in «Pianifica». Puoi disattivarlo nelle Impostazioni.",
       pastDue: "Se è disattivato, un'attività di «Pianifica» scaduta offre «Sposta in Fai».",
       recurrence: "In «Pianifica», «Ripeti» crea l'attività successiva appena completi questa. «Annulla» la toglie; «Non ripetere più» è nella scheda dell'attività.",
-      done: "Le attività completate vanno in «Fatte», in fondo a ogni riquadro. «Elimina le fatte» le cancella.",
+      done: "Un'attività completata non viene cancellata: va in «Fatte», in fondo al suo riquadro, da dove puoi riaprirla. «Svuota le fatte» le elimina.",
       notification: "In una notifica, «Fatto» completa l'attività, «Rimanda 1 h» sposta il promemoria di un'ora e «Apri» mostra il suo riquadro. Ogni pulsante apre l'app.",
       balance: "Tocca la scheda «La tua settimana» per aprire l'equilibrio delle ultime 5 settimane.",
       review: "Tocca l'icona del calendario sulla matrice per fare la revisione settimanale quando vuoi.",
@@ -841,7 +889,7 @@ export const itIT: Translations = {
       nudge: "Nel promemoria di un'attività affidata, o nel passo 3 della revisione, «Ricorda» prepara un breve messaggio da inviare.",
       backup: "Impostazioni › Backup: «Esporta i miei dati» crea un file da tenere dove vuoi; «Importa un backup» lo rimette su questo telefono.",
       drive: "Icona della nuvola nella matrice: stato della sincronizzazione con Google Drive, con l'ora dell'ultima. Toccala per collegarti o sincronizzare ora. Impostazioni › Google Drive: copie degli ultimi 5 giorni e disconnessione.",
-      widget: "Widget: tieni premuto uno spazio vuoto della schermata Home › Widget › DoFirst, poi scegli «Fai», «Oggi» o «Matrice». Tocca il cerchio di un'attività per spuntarla senza aprire l'app.",
+      widget: "Widget: tieni premuto uno spazio vuoto della schermata Home › Widget › DoFirst, poi scegli «Fai», «Oggi» o «Matrice». Tocca due volte il cerchio di un'attività per spuntarla senza aprire l'app (una volta se hai scelto il tocco singolo).",
       calendar: "Tocca l'icona del calendario con i numeri nella matrice per vedere le attività mese per mese; tocca un giorno per la sua linea oraria.",
       voice: "Tocca il microfono accanto a + (o tieni premuto +) per dettare un'attività; nella scheda, il microfono del titolo fa lo stesso.",
       longPress: "Tieni premuta un'attività per spuntare i passaggi o regolare l'avanzamento.",

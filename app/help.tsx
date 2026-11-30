@@ -16,6 +16,7 @@ const GESTURE_ICONS: Record<Gesture, IconName> = {
   openQuadrant: "grid-outline",
   add: "add-circle-outline",
   check: "ellipse-outline",
+  start: "play-outline",
   swipeRight: "arrow-forward",
   swipeLeft: "arrow-back",
   undo: "arrow-undo-outline",

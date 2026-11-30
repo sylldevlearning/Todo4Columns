@@ -230,6 +230,11 @@ export const zhHans: Translations = {
     appearanceAuto: "自动",
     appearanceLight: "浅色",
     appearanceDark: "深色",
+    confirmDone: "完成任务",
+    confirmDoneHint: "向右滑动始终直接完成。",
+    confirmDouble: "双击",
+    confirmDialog: "确认窗口",
+    confirmSingle: "单击",
     languageAuto: "自动（手机语言）",
   },
 
@@ -382,6 +387,16 @@ export const zhHans: Translations = {
         title: "语言",
         body: "「自动」跟随手机语言；如果 DoFirst 没有这种语言的翻译，就显示英语。选择一种语言就会一直使用它：所有内容立即切换，包括通知。你的任务标题不会被翻译。",
         example: "在设为瑞典语的手机上，应用会显示英语；选择「简体中文」即可保持中文。",
+      },
+      work: {
+        title: "开始任务",
+        body: "“开始”会把任务设为进行中：卡片和矩阵上会显示标记，花费的时间会被记录，即使关闭应用也一样。同一时间只有一个任务在进行。“先到这里”会问你进展如何，可以按已完成或剩余部分以 10% 为单位回答，也可以直接完成任务。",
+        example: "开始“写报告”，然后选“还剩 30%”停下：卡片显示 70%，任务详情显示花费的时间。",
+      },
+      confirmDone: {
+        title: "完成任务",
+        body: "避免误点完成任务：“双击”（默认）时点一下圆圈，圆圈会填满，3 秒内再点一下即可完成。“确认窗口”会问你“是”或“否”，“单击”立即完成。向右滑动始终直接完成。",
+        example: "误完成的任务可以在所在格子底部的“已完成”中重新打开。",
       },
       appearance: {
         title: "外观",
@@ -667,6 +682,38 @@ export const zhHans: Translations = {
     stepUnchecked: "已取消勾选步骤",
   },
 
+  // Travail sur une tâche : Commencer, J'arrête ici, temps passé (1.7)
+  work: {
+    start: "开始",
+    stop: "先到这里",
+    startLabel: (title: string) => `开始“${title}”`,
+    stopLabel: (title: string) => `让“${title}”先到这里`,
+    inProgress: "进行中",
+    timeSpent: (duration: string) => `花费时间：${duration}`,
+    duration: (hours: number, minutes: number) =>
+      hours > 0 ? `${hours} 小时 ${minutes} 分钟` : `${minutes} 分钟`,
+    sheetTitle: "进展如何？",
+    done: "已完成…",
+    left: "还剩…",
+    save: "保存",
+    finished: "已完成",
+    stepsHint: "有步骤时，进度按已勾选的步骤计算。",
+    switching: (title: string) => `开始“${title}”之前，先说说进行中的任务进展如何。`,
+    stillTitle: "还在做吗？",
+    stillBody: (title: string, duration: string) => `“${title}”已进行 ${duration}。`,
+    stillYes: "是的，继续",
+    stillNo: "已经停了",
+    section: "工作",
+  },
+
+  // Confirmation avant de terminer une tâche (1.7)
+  confirmDone: {
+    title: (title: string) => `完成“${title}”？`,
+    yes: "是",
+    no: "否",
+    again: "再点一次即可完成",
+  },
+
   splitModes: {
     label: "分配方式",
     consecutive: "连续几天",
@@ -814,10 +861,11 @@ export const zhHans: Translations = {
     gestures: {
       openQuadrant: "点矩阵里的格子，查看其中的任务。",
       add: "点 + 按钮新建任务。从某个格子里新建时，开关已经按这个格子设好。",
-      check: "点任务前的圆圈，可以勾选或重新打开。",
+      check: "点任务的圆圈即可完成：默认需要点两次（“再点一次即可完成”）。设置 › 完成任务中也可以选择确认窗口或单击。点已完成任务的圆圈会重新打开它。",
+      start: "“开始”（在卡片、长按面板或任务详情中）会把任务设为进行中并记录花费的时间。“先到这里”会问你进展如何。",
       swipeRight: "向右滑动任务即可完成。",
       swipeLeft: "向左滑动任务即可删除。",
-      undo: "操作之后，「撤销」会显示 5 秒，方便你反悔。",
+      undo: "操作后，“撤销”会显示 8 秒，方便你撤回（使用读屏软件时，会保留到下一次操作）。",
       edit: "点任务即可编辑。",
       menu: "点任务上的「…」，可以把它移到别的格子或开始计时。",
       waiting: "提醒之后仍在等待的「马上做」任务，会提供「推迟 1 小时」和「移动…」。",
@@ -825,7 +873,7 @@ export const zhHans: Translations = {
       late: "过了截止时间，「计划」里的任务会带着「已逾期」标签自动移到「马上做」。「撤销」可以放回「计划」。可以在设置中关闭。",
       pastDue: "关闭之后，过了截止时间的「计划」任务会提供「移到马上做」。",
       recurrence: "在「计划」中，「重复」会在你完成这个任务时立即创建下一个。「撤销」会删掉它；「停止重复」在任务详情里。",
-      done: "完成的任务会放到每个格子底部的「已完成」里。「清除已完成」会删除它们。",
+      done: "已完成的任务不会被删除：它会放到所在格子底部的“已完成”中，你可以在那里重新打开。“清空已完成”会删除它们。",
       notification: "在通知里，「完成」会完成任务，「推迟 1 小时」把提醒往后推一小时，「打开」会显示它所在的格子。每个按钮都会打开应用。",
       balance: "点「你的一周」卡片，查看最近 5 周的平衡。",
       review: "点矩阵上的日历图标，随时做每周回顾。",
@@ -834,7 +882,7 @@ export const zhHans: Translations = {
       nudge: "在交出去的任务的提醒里，或回顾的第 3 步，「跟进一下」会准备一条简短的消息供你发送。",
       backup: "设置 › 备份：「导出我的数据」会生成一个文件，存在哪里都行；「导入备份」把它放回这台手机。",
       drive: "矩阵上的云朵图标：Google 云端硬盘的同步状态和上次同步时间。点按即可登录或立即同步。设置 › Google 云端硬盘：最近 5 天的副本和退出登录。",
-      widget: "小组件：在主屏幕空白处长按 › 小组件 › DoFirst，然后选择“立即做”“今天”或“矩阵”。点按任务前的圆圈即可勾选，无需打开应用。",
+      widget: "小部件：长按主屏幕空白处 › 小部件 › DoFirst，然后选择“立即做”“今天”或“矩阵”。点两次任务的圆圈即可勾选，无需打开应用（如果选择了单击，则点一次）。",
       calendar: "点矩阵上的数字日历图标，按月查看任务；点一天查看它的时间轴。",
       voice: "点 + 旁边的麦克风（或长按 +）即可口述任务；在表单中，标题里的麦克风也能这样用。",
       longPress: "长按任务即可勾选步骤或设置进度。",

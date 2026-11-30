@@ -231,6 +231,11 @@ export const es: Translations = {
     appearanceAuto: "Automático",
     appearanceLight: "Claro",
     appearanceDark: "Oscuro",
+    confirmDone: "Terminar una tarea",
+    confirmDoneHint: "Deslizar a la derecha siempre termina directamente.",
+    confirmDouble: "Doble toque",
+    confirmDialog: "Ventana de confirmación",
+    confirmSingle: "Toque simple",
     languageAuto: "Automático (idioma del teléfono)",
   },
 
@@ -383,6 +388,16 @@ export const es: Translations = {
         title: "Idioma",
         body: "«Automático» sigue el idioma del teléfono, o el inglés si DoFirst no está traducida a ese idioma. Elige un idioma para fijarlo: todo cambia al momento, notificaciones incluidas. Los títulos de tus tareas no se traducen.",
         example: "en un teléfono en sueco, la app se muestra en inglés; elige «Español» para tenerla en español.",
+      },
+      work: {
+        title: "Empezar una tarea",
+        body: "«Empezar» pone la tarea en curso: una insignia lo indica en su tarjeta y en la matriz, y el tiempo dedicado se cuenta, incluso con la app cerrada. Solo hay una tarea en curso a la vez. «Lo dejo aquí» te pregunta cómo vas, con lo que has hecho o lo que te queda, de 10 en 10 %, o te deja terminarla.",
+        example: "empieza «Redactar el informe» y para con «Me queda un 30 %»: la tarjeta muestra 70 % y la ficha el tiempo dedicado.",
+      },
+      confirmDone: {
+        title: "Terminar una tarea",
+        body: "Para no terminar una tarea por accidente: con «Doble toque» (por defecto), toca el círculo, se llena, y vuelve a tocarlo en 3 segundos. «Ventana de confirmación» te pregunta «Sí» o «No», «Toque simple» termina al instante. Deslizar a la derecha siempre termina directamente.",
+        example: "una tarea terminada por error se reabre desde «Hechas», al final de su casilla.",
       },
       appearance: {
         title: "Apariencia",
@@ -668,6 +683,38 @@ export const es: Translations = {
     stepUnchecked: "Paso desmarcado",
   },
 
+  // Travail sur une tâche : Commencer, J'arrête ici, temps passé (1.7)
+  work: {
+    start: "Empezar",
+    stop: "Lo dejo aquí",
+    startLabel: (title: string) => `Empezar «${title}»`,
+    stopLabel: (title: string) => `Dejar «${title}» aquí`,
+    inProgress: "En curso",
+    timeSpent: (duration: string) => `Tiempo dedicado: ${duration}`,
+    duration: (hours: number, minutes: number) =>
+      hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`,
+    sheetTitle: "¿Cómo vas?",
+    done: "He hecho…",
+    left: "Me queda…",
+    save: "Guardar",
+    finished: "Terminada",
+    stepsHint: "Con pasos, el progreso sigue los pasos marcados.",
+    switching: (title: string) => `Antes de empezar «${title}», di cómo vas con la tarea en curso.`,
+    stillTitle: "¿Sigues con ella?",
+    stillBody: (title: string, duration: string) => `«${title}» está en curso desde hace ${duration}.`,
+    stillYes: "Sí, sigo",
+    stillNo: "Lo dejé",
+    section: "Trabajo",
+  },
+
+  // Confirmation avant de terminer une tâche (1.7)
+  confirmDone: {
+    title: (title: string) => `¿Terminar «${title}»?`,
+    yes: "Sí",
+    no: "No",
+    again: "Otra vez para terminar",
+  },
+
   splitModes: {
     label: "Reparto",
     consecutive: "Días seguidos",
@@ -815,10 +862,11 @@ export const es: Translations = {
     gestures: {
       openQuadrant: "Toca una casilla de la matriz para ver sus tareas.",
       add: "Toca el botón + para crear una tarea. Desde una casilla, los interruptores ya vienen ajustados para ella.",
-      check: "Toca el círculo de una tarea para marcarla o reabrirla.",
+      check: "Toca el círculo de una tarea para terminarla: por defecto, tócalo dos veces («Otra vez para terminar»). Ajustes › Terminar una tarea ofrece también una ventana de confirmación o un toque simple. Tocar el círculo de una tarea terminada la reabre.",
+      start: "«Empezar» (en la tarjeta, en el panel de pulsación larga o en la ficha) pone una tarea en curso y cuenta el tiempo dedicado. «Lo dejo aquí» te pregunta cómo vas.",
       swipeRight: "Desliza una tarea a la derecha para terminarla.",
       swipeLeft: "Desliza una tarea a la izquierda para eliminarla.",
-      undo: "Después de una acción, «Deshacer» se queda visible 5 segundos para volver atrás.",
+      undo: "Después de una acción, «Deshacer» se queda visible 8 segundos para volver atrás (con un lector de pantalla, hasta la siguiente acción).",
       edit: "Toca una tarea para editarla.",
       menu: "Toca «…» en una tarea para moverla a otra casilla o iniciar un temporizador.",
       waiting: "Una tarea «Hacer» que sigue sin respuesta tras su aviso ofrece «Posponer 1 h» y «Mover…».",
@@ -826,7 +874,7 @@ export const es: Translations = {
       late: "Pasada su fecha límite, una tarea «Planificar» pasa sola a «Hacer», con la etiqueta «Con retraso». «Deshacer» la devuelve a «Planificar». Puedes desactivarlo en Ajustes.",
       pastDue: "Si está desactivado, una tarea «Planificar» con la fecha límite pasada ofrece «Pasar a Hacer».",
       recurrence: "En «Planificar», «Repetir» crea la tarea siguiente en cuanto terminas esta. «Deshacer» la quita; «Dejar de repetir» está en la ficha de la tarea.",
-      done: "Las tareas terminadas van a «Hechas», al final de cada casilla. «Borrar las hechas» las elimina.",
+      done: "Una tarea terminada no se borra: va a «Hechas», al final de su casilla, desde donde puedes reabrirla. «Borrar las hechas» las elimina.",
       notification: "En una notificación, «Hecho» termina la tarea, «Posponer 1 h» retrasa el aviso una hora y «Abrir» muestra su casilla. Cada botón abre la app.",
       balance: "Toca la tarjeta «Tu semana» para abrir el balance de las últimas 5 semanas.",
       review: "Toca el icono del calendario en la matriz para hacer el repaso semanal cuando quieras.",
@@ -835,7 +883,7 @@ export const es: Translations = {
       nudge: "En el aviso de una tarea encargada, o en el paso 3 del repaso, «Preguntar» prepara un recordatorio corto para enviar.",
       backup: "Ajustes › Copia de seguridad: «Exportar mis datos» crea un archivo para guardar donde quieras; «Importar una copia» lo devuelve a este teléfono.",
       drive: "Icono de nube de la matriz: estado de la sincronización con Google Drive, con la hora de la última. Tócalo para conectarte o sincronizar ahora. Ajustes › Google Drive: copias de los últimos 5 días y desconexión.",
-      widget: "Widgets: mantén pulsado un espacio vacío de la pantalla de inicio › Widgets › DoFirst y elige «Hacer», «Hoy» o «Matriz». Toca el círculo de una tarea para marcarla sin abrir la app.",
+      widget: "Widgets: mantén pulsado un espacio vacío de la pantalla de inicio › Widgets › DoFirst y elige «Hacer», «Hoy» o «Matriz». Toca dos veces el círculo de una tarea para marcarla sin abrir la app (una vez si elegiste el toque simple).",
       calendar: "Toca el icono de calendario con números en la matriz para ver tus tareas mes a mes; toca un día para ver su franja horaria.",
       voice: "Toca el micrófono junto al + (o mantén pulsado +) para dictar una tarea; en la ficha, el micrófono del título hace lo mismo.",
       longPress: "Mantén pulsada una tarea para marcar sus pasos o ajustar su progreso.",

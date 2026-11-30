@@ -231,6 +231,11 @@ export const en: Translations = {
     appearanceAuto: "Automatic",
     appearanceLight: "Light",
     appearanceDark: "Dark",
+    confirmDone: "Completing a task",
+    confirmDoneHint: "Swiping right always completes right away.",
+    confirmDouble: "Double tap",
+    confirmDialog: "Confirmation window",
+    confirmSingle: "Single tap",
     languageAuto: "Automatic (phone language)",
   },
 
@@ -383,6 +388,16 @@ export const en: Translations = {
         title: "Language",
         body: "“Automatic” follows your phone's language, or English if DoFirst isn't translated into it. Pick a language to always use it: everything switches right away, notifications included. Your task titles aren't translated.",
         example: "on a phone set to Swedish, the app shows in English; pick “Français” to keep it in French.",
+      },
+      work: {
+        title: "Starting a task",
+        body: "“Start” marks the task as in progress: a badge shows it on its card and in the matrix, and time spent is counted, even with the app closed. Only one task is in progress at a time. “I'll stop here” asks where you're at, as what you've done or what's left, in steps of 10%, or lets you complete it.",
+        example: "start “Write the report”, then stop with “I have 30% left”: the card shows 70% and the task sheet shows the time spent.",
+      },
+      confirmDone: {
+        title: "Completing a task",
+        body: "So you don't complete a task by accident: with “Double tap” (default), tap the circle, it fills up, then tap it again within 3 seconds. “Confirmation window” asks “Yes” or “No”, “Single tap” completes right away. Swiping right always completes right away.",
+        example: "a task completed by mistake can be reopened from “Done”, at the bottom of its box.",
       },
       appearance: {
         title: "Appearance",
@@ -668,6 +683,38 @@ export const en: Translations = {
     stepUnchecked: "Step unchecked",
   },
 
+  // Travail sur une tâche : Commencer, J'arrête ici, temps passé (1.7)
+  work: {
+    start: "Start",
+    stop: "I'll stop here",
+    startLabel: (title: string) => `Start “${title}”`,
+    stopLabel: (title: string) => `Stop “${title}” here`,
+    inProgress: "In progress",
+    timeSpent: (duration: string) => `Time spent: ${duration}`,
+    duration: (hours: number, minutes: number) =>
+      hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`,
+    sheetTitle: "Where are you at?",
+    done: "I've done…",
+    left: "I have … left",
+    save: "Save",
+    finished: "Done",
+    stepsHint: "With steps, progress follows the checked steps.",
+    switching: (title: string) => `Before starting “${title}”, say where you're at with the task in progress.`,
+    stillTitle: "Still working on it?",
+    stillBody: (title: string, duration: string) => `“${title}” has been in progress for ${duration}.`,
+    stillYes: "Yes, I'm on it",
+    stillNo: "I stopped",
+    section: "Work",
+  },
+
+  // Confirmation avant de terminer une tâche (1.7)
+  confirmDone: {
+    title: (title: string) => `Complete “${title}”?`,
+    yes: "Yes",
+    no: "No",
+    again: "Tap again to complete",
+  },
+
   splitModes: {
     label: "Schedule",
     consecutive: "Consecutive days",
@@ -815,10 +862,11 @@ export const en: Translations = {
     gestures: {
       openQuadrant: "Tap a box in the matrix to see its tasks.",
       add: "Tap the + button to create a task. From a box, the switches are already set for it.",
-      check: "Tap a task's circle to check it off or reopen it.",
+      check: "Tap a task's circle to complete it: by default, tap it twice (“Tap again to complete”). Settings › Completing a task also offers a confirmation window or a single tap. Tapping the circle of a completed task reopens it.",
+      start: "“Start” (on the card, in the press-and-hold panel or in the task sheet) marks a task as in progress and counts the time spent. “I'll stop here” asks where you're at.",
       swipeRight: "Swipe a task right to complete it.",
       swipeLeft: "Swipe a task left to delete it.",
-      undo: "After an action, “Undo” stays visible for 5 seconds so you can go back.",
+      undo: "After an action, “Undo” stays visible for 8 seconds so you can go back (with a screen reader, until your next action).",
       edit: "Tap a task to edit it.",
       menu: "Tap “…” on a task to move it to another box or start a timer.",
       waiting: "A “Do” task still waiting after its reminder offers “Snooze 1 h” and “Move…”.",
@@ -826,7 +874,7 @@ export const en: Translations = {
       late: "Past its due date, a “Schedule” task moves to “Do” on its own, with the “Overdue” chip. “Undo” puts it back in “Schedule”. You can turn this off in Settings.",
       pastDue: "With that turned off, a “Schedule” task past its due date offers “Move to Do”.",
       recurrence: "In “Schedule”, “Repeat” creates the next task as soon as you complete this one. “Undo” removes it; “Stop repeating” is in the task sheet.",
-      done: "Completed tasks go under “Done”, at the bottom of each box. “Clear done” deletes them.",
+      done: "A completed task isn't erased: it goes under “Done”, at the bottom of its box, where you can reopen it. “Clear done” deletes them.",
       notification: "In a notification, “Done” completes the task, “Snooze 1 h” pushes the reminder back an hour and “Open” shows its box. Each button opens the app.",
       balance: "Tap the “Your week” card to open the balance of the last 5 weeks.",
       review: "Tap the calendar icon on the matrix to do the weekly review at any time.",
@@ -835,7 +883,7 @@ export const en: Translations = {
       nudge: "In a handed-off task's reminder, or in step 3 of the review, “Follow up” prepares a short reminder to send.",
       backup: "Settings › Backup: “Export my data” creates a file to keep wherever you like; “Import a backup” puts it back on this phone.",
       drive: "Cloud icon on the matrix: Google Drive sync status, with the time of the last sync. Tap it to sign in or to sync now. Settings › Google Drive: copies of the last 5 days and sign-out.",
-      widget: "Widgets: touch and hold an empty spot on your home screen › Widgets › DoFirst, then pick “Do”, “Today” or “Matrix”. Tap a task's circle to check it off without opening the app.",
+      widget: "Widgets: touch and hold an empty spot on your home screen › Widgets › DoFirst, then pick “Do”, “Today” or “Matrix”. Tap a task's circle twice to check it off without opening the app (once if you chose single tap).",
       calendar: "Tap the numbered calendar icon on the matrix to see your tasks month by month; tap a day for its timeline.",
       voice: "Tap the mic next to + (or press and hold +) to dictate a task; in the form, the mic in the title does the same.",
       longPress: "Press and hold a task to check its steps or set its progress.",

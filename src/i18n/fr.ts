@@ -238,6 +238,11 @@ export const fr = {
     appearanceAuto: "Automatique",
     appearanceLight: "Clair",
     appearanceDark: "Sombre",
+    confirmDone: "Terminer une tâche",
+    confirmDoneHint: "Le glissement vers la droite termine toujours directement.",
+    confirmDouble: "Double appui",
+    confirmDialog: "Fenêtre de confirmation",
+    confirmSingle: "Appui simple",
     languageAuto: "Automatique (langue du téléphone)",
   },
 
@@ -391,6 +396,16 @@ export const fr = {
         title: "Langue",
         body: "« Automatique » suit la langue du téléphone, ou l'anglais si DoFirst n'est pas traduite dans cette langue. Choisis une langue pour l'imposer : tout change tout de suite, notifications comprises. Les titres de tes tâches ne sont pas traduits.",
         example: "un téléphone en suédois affiche l'app en anglais ; choisis « Français » pour la garder en français.",
+      },
+      work: {
+        title: "Commencer une tâche",
+        body: "« Commencer » met la tâche en cours : un badge l'indique sur sa carte et dans la matrice, et le temps passé se compte, même app fermée. Une seule tâche est en cours à la fois. « J'arrête ici » te demande où tu en es, en ce que tu as fait ou en ce qu'il te reste, par pas de 10 %, ou te laisse la terminer.",
+        example: "commence « Rédiger le rapport », puis arrête-toi avec « Il me reste 30 % » : la carte affiche 70 % et la fiche le temps passé.",
+      },
+      confirmDone: {
+        title: "Terminer une tâche",
+        body: "Pour ne pas terminer une tâche par accident : avec « Double appui » (par défaut), touche le cercle, il se remplit, puis touche-le encore dans les 3 secondes. « Fenêtre de confirmation » te demande « Oui » ou « Non », « Appui simple » termine tout de suite. Glisser vers la droite termine toujours directement.",
+        example: "une tâche terminée par erreur se rouvre depuis « Terminées », en bas de sa case.",
       },
       appearance: {
         title: "Apparence",
@@ -691,6 +706,38 @@ export const fr = {
     stepUnchecked: "Étape décochée",
   },
 
+  // Travail sur une tâche : Commencer, J'arrête ici, temps passé (1.7)
+  work: {
+    start: "Commencer",
+    stop: "J'arrête ici",
+    startLabel: (title: string) => `Commencer « ${title} »`,
+    stopLabel: (title: string) => `Arrêter « ${title} » ici`,
+    inProgress: "En cours",
+    timeSpent: (duration: string) => `Temps passé : ${duration}`,
+    duration: (hours: number, minutes: number) =>
+      hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`,
+    sheetTitle: "Où en es-tu ?",
+    done: "J'en ai fait…",
+    left: "Il me reste…",
+    save: "Enregistrer",
+    finished: "Terminé",
+    stepsHint: "Avec des étapes, l'avancement suit les étapes cochées.",
+    switching: (title: string) => `Avant de commencer « ${title} », dis où tu en es de la tâche en cours.`,
+    stillTitle: "Tu travailles toujours dessus ?",
+    stillBody: (title: string, duration: string) => `« ${title} » est en cours depuis ${duration}.`,
+    stillYes: "Oui, je continue",
+    stillNo: "J'ai arrêté",
+    section: "Travail",
+  },
+
+  // Confirmation avant de terminer une tâche (1.7)
+  confirmDone: {
+    title: (title: string) => `Terminer « ${title} » ?`,
+    yes: "Oui",
+    no: "Non",
+    again: "Encore une fois pour terminer",
+  },
+
   splitModes: {
     label: "Répartition",
     consecutive: "Jours d'affilée",
@@ -839,10 +886,11 @@ export const fr = {
     gestures: {
       openQuadrant: "Touche une case de la matrice pour voir ses tâches.",
       add: "Touche le bouton + pour créer une tâche. Depuis une case, les interrupteurs sont déjà réglés pour elle.",
-      check: "Touche le rond d'une tâche pour la cocher ou la rouvrir.",
+      check: "Touche le rond d'une tâche pour la terminer : par défaut, touche-le deux fois (« Encore une fois pour terminer »). Réglages › Terminer une tâche propose aussi une fenêtre de confirmation ou un appui simple. Un appui sur le rond d'une tâche terminée la rouvre.",
+      start: "« Commencer » (sur la carte, dans le panneau de l'appui long ou dans la fiche) met une tâche en cours et compte le temps passé. « J'arrête ici » te demande où tu en es.",
       swipeRight: "Glisse une tâche vers la droite pour la terminer.",
       swipeLeft: "Glisse une tâche vers la gauche pour la supprimer.",
-      undo: "Après une action, « Annuler » reste affiché 5 secondes pour revenir en arrière.",
+      undo: "Après une action, « Annuler » reste affiché 8 secondes pour revenir en arrière (avec un lecteur d'écran, jusqu'à l'action suivante).",
       edit: "Touche une tâche pour la modifier.",
       menu: "Touche « … » sur une tâche pour la déplacer vers une autre case ou lancer un minuteur.",
       waiting: "Une tâche « Faire » restée sans réponse après sa relance propose « Reporter 1 h » et « Déplacer… ».",
@@ -850,7 +898,7 @@ export const fr = {
       late: "Échéance dépassée : la tâche « Planifier » passe toute seule dans « Faire », avec la puce « En retard ». « Annuler » la remet dans « Planifier ». Tu peux désactiver cette bascule dans les Réglages.",
       pastDue: "Bascule désactivée : une tâche « Planifier » dont l'échéance est passée propose « Passer en Faire ».",
       recurrence: "Dans « Planifier », « Répéter » crée la tâche suivante dès que tu termines celle-ci. « Annuler » la retire, « Arrêter de répéter » est dans la fiche.",
-      done: "Les tâches terminées sont rangées sous « Terminées », en bas de chaque case. « Vider les terminées » les supprime.",
+      done: "Une tâche terminée n'est pas effacée : elle est rangée sous « Terminées », en bas de sa case, d'où tu peux la rouvrir. « Vider les terminées » les supprime.",
       notification: "Dans une notification, « Fait » termine la tâche, « Reporter 1 h » repousse le rappel d'une heure et « Ouvrir » affiche sa case. Chaque bouton ouvre l'app.",
       balance: "Touche la carte « Ta semaine » pour ouvrir le bilan des 5 dernières semaines.",
       review: "Touche l'icône calendrier de la matrice pour faire la revue de la semaine à tout moment.",
@@ -859,7 +907,7 @@ export const fr = {
       nudge: "Dans la relance d'une tâche confiée ou à l'étape 3 de la revue, « Relancer » prépare un petit rappel à envoyer.",
       backup: "Réglages › Sauvegarde : « Exporter mes données » crée un fichier à garder où tu veux, « Importer une sauvegarde » le remet sur ce téléphone.",
       drive: "Icône nuage de la matrice : état de la synchronisation Google Drive, avec l'heure de la dernière. Touche-la pour te connecter, ou pour synchroniser maintenant. Réglages › Google Drive : copies des 5 derniers jours et déconnexion.",
-      widget: "Widgets : garde le doigt sur un espace vide de l'écran d'accueil › Widgets › DoFirst, puis choisis « Faire », « Aujourd'hui » ou « Matrice ». Touche le rond d'une tâche pour la cocher sans ouvrir l'app.",
+      widget: "Widgets : garde le doigt sur un espace vide de l'écran d'accueil › Widgets › DoFirst, puis choisis « Faire », « Aujourd'hui » ou « Matrice ». Touche deux fois le rond d'une tâche pour la cocher sans ouvrir l'app (une fois si tu as choisi l'appui simple).",
       calendar: "Touche l'icône calendrier à chiffres de la matrice pour voir tes tâches mois par mois ; touche un jour pour sa frise horaire.",
       voice: "Touche le micro à côté du + (ou garde le doigt sur +) pour dicter une tâche ; dans la fiche, le micro du titre fait de même.",
       longPress: "Garde le doigt sur une tâche pour cocher ses étapes ou régler son avancement.",

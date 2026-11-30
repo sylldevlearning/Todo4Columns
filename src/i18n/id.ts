@@ -230,6 +230,11 @@ export const id: Translations = {
     appearanceAuto: "Otomatis",
     appearanceLight: "Terang",
     appearanceDark: "Gelap",
+    confirmDone: "Menyelesaikan tugas",
+    confirmDoneHint: "Geser ke kanan selalu langsung menyelesaikan.",
+    confirmDouble: "Ketuk dua kali",
+    confirmDialog: "Jendela konfirmasi",
+    confirmSingle: "Ketuk sekali",
     languageAuto: "Otomatis (bahasa ponsel)",
   },
 
@@ -382,6 +387,16 @@ export const id: Translations = {
         title: "Bahasa",
         body: "“Otomatis” mengikuti bahasa ponselmu, atau bahasa Inggris kalau DoFirst belum diterjemahkan ke bahasa itu. Pilih satu bahasa untuk selalu memakainya: semuanya langsung berganti, termasuk notifikasi. Judul tugasmu tidak diterjemahkan.",
         example: "di ponsel berbahasa Swedia, aplikasi tampil dalam bahasa Inggris; pilih “Bahasa Indonesia” agar tetap dalam bahasa Indonesia.",
+      },
+      work: {
+        title: "Memulai tugas",
+        body: "“Mulai” menandai tugas sedang dikerjakan: lencana menunjukkannya di kartu dan di matriks, dan waktu yang dipakai dihitung, bahkan saat aplikasi ditutup. Hanya satu tugas yang dikerjakan dalam satu waktu. “Berhenti di sini” menanyakan sejauh mana kamu, dari yang sudah selesai atau yang tersisa, per 10 %, atau membiarkanmu menyelesaikannya.",
+        example: "mulai “Menulis laporan”, lalu berhenti dengan “Sisa 30 %”: kartu menampilkan 70 % dan detail tugas menampilkan waktu yang dipakai.",
+      },
+      confirmDone: {
+        title: "Menyelesaikan tugas",
+        body: "Agar kamu tidak menyelesaikan tugas tanpa sengaja: dengan “Ketuk dua kali” (bawaan), ketuk lingkaran, lingkaran terisi, lalu ketuk lagi dalam 3 detik. “Jendela konfirmasi” menanyakan “Ya” atau “Tidak”, “Ketuk sekali” langsung menyelesaikan. Geser ke kanan selalu langsung menyelesaikan.",
+        example: "tugas yang terselesaikan karena salah bisa dibuka lagi dari “Selesai”, di bagian bawah kotaknya.",
       },
       appearance: {
         title: "Tampilan",
@@ -667,6 +682,38 @@ export const id: Translations = {
     stepUnchecked: "Centang langkah dihapus",
   },
 
+  // Travail sur une tâche : Commencer, J'arrête ici, temps passé (1.7)
+  work: {
+    start: "Mulai",
+    stop: "Berhenti di sini",
+    startLabel: (title: string) => `Mulai “${title}”`,
+    stopLabel: (title: string) => `Hentikan “${title}” di sini`,
+    inProgress: "Dikerjakan",
+    timeSpent: (duration: string) => `Waktu dipakai: ${duration}`,
+    duration: (hours: number, minutes: number) =>
+      hours > 0 ? `${hours} j ${minutes} mnt` : `${minutes} mnt`,
+    sheetTitle: "Sudah sejauh mana?",
+    done: "Sudah kukerjakan…",
+    left: "Masih tersisa…",
+    save: "Simpan",
+    finished: "Selesai",
+    stepsHint: "Dengan langkah, kemajuan mengikuti langkah yang dicentang.",
+    switching: (title: string) => `Sebelum memulai “${title}”, beri tahu sejauh mana tugas yang sedang dikerjakan.`,
+    stillTitle: "Masih mengerjakannya?",
+    stillBody: (title: string, duration: string) => `“${title}” sudah dikerjakan selama ${duration}.`,
+    stillYes: "Ya, lanjut",
+    stillNo: "Sudah berhenti",
+    section: "Pengerjaan",
+  },
+
+  // Confirmation avant de terminer une tâche (1.7)
+  confirmDone: {
+    title: (title: string) => `Selesaikan “${title}”?`,
+    yes: "Ya",
+    no: "Tidak",
+    again: "Ketuk sekali lagi untuk menyelesaikan",
+  },
+
   splitModes: {
     label: "Pembagian",
     consecutive: "Hari berturut-turut",
@@ -814,10 +861,11 @@ export const id: Translations = {
     gestures: {
       openQuadrant: "Ketuk kotak di matriks untuk melihat tugasnya.",
       add: "Ketuk tombol + untuk membuat tugas. Dari sebuah kotak, sakelarnya sudah disetel untuk kotak itu.",
-      check: "Ketuk lingkaran tugas untuk mencentang atau membukanya lagi.",
+      check: "Ketuk lingkaran tugas untuk menyelesaikannya: secara bawaan, ketuk dua kali (“Ketuk sekali lagi untuk menyelesaikan”). Pengaturan › Menyelesaikan tugas juga menyediakan jendela konfirmasi atau ketuk sekali. Mengetuk lingkaran tugas yang sudah selesai akan membukanya lagi.",
+      start: "“Mulai” (di kartu, di panel tekan lama, atau di detail tugas) menandai tugas sedang dikerjakan dan menghitung waktu yang dipakai. “Berhenti di sini” menanyakan sejauh mana kamu.",
       swipeRight: "Geser tugas ke kanan untuk menyelesaikannya.",
       swipeLeft: "Geser tugas ke kiri untuk menghapusnya.",
-      undo: "Setelah sebuah aksi, “Urungkan” tetap terlihat selama 5 detik supaya kamu bisa membatalkannya.",
+      undo: "Setelah sebuah tindakan, “Urungkan” tetap terlihat selama 8 detik agar kamu bisa membatalkannya (dengan pembaca layar, sampai tindakan berikutnya).",
       edit: "Ketuk tugas untuk mengubahnya.",
       menu: "Ketuk “…” pada tugas untuk memindahkannya ke kotak lain atau memulai timer.",
       waiting: "Tugas “Kerjakan” yang masih menunggu setelah pengingatnya menawarkan “Tunda 1 jam” dan “Pindahkan…”.",
@@ -825,7 +873,7 @@ export const id: Translations = {
       late: "Lewat tenggat, tugas “Jadwalkan” pindah sendiri ke “Kerjakan” dengan label “Terlambat”. “Urungkan” mengembalikannya ke “Jadwalkan”. Ini bisa dimatikan di Pengaturan.",
       pastDue: "Kalau itu dimatikan, tugas “Jadwalkan” yang lewat tenggat menawarkan “Pindah ke Kerjakan”.",
       recurrence: "Di “Jadwalkan”, “Ulangi” membuat tugas berikutnya begitu tugas ini selesai. “Urungkan” menghapusnya; “Berhenti mengulang” ada di lembar tugas.",
-      done: "Tugas yang selesai masuk ke “Selesai”, di bagian bawah setiap kotak. “Hapus yang selesai” menghapusnya.",
+      done: "Tugas yang selesai tidak dihapus: tugas masuk ke “Selesai”, di bagian bawah kotaknya, dan bisa kamu buka lagi. “Hapus yang selesai” menghapusnya.",
       notification: "Di notifikasi, “Selesai” menyelesaikan tugas, “Tunda 1 jam” memundurkan pengingat satu jam, dan “Buka” menampilkan kotaknya. Setiap tombol membuka aplikasi.",
       balance: "Ketuk kartu “Minggumu” untuk membuka keseimbangan 5 minggu terakhir.",
       review: "Ketuk ikon kalender di matriks untuk melakukan tinjauan mingguan kapan saja.",
@@ -834,7 +882,7 @@ export const id: Translations = {
       nudge: "Di pengingat tugas yang diserahkan, atau di langkah 3 tinjauan, “Tanyakan” menyiapkan pesan singkat untuk dikirim.",
       backup: "Pengaturan › Cadangan: “Ekspor dataku” membuat file untuk disimpan di mana saja; “Impor cadangan” mengembalikannya ke ponsel ini.",
       drive: "Ikon awan di matriks: status sinkronisasi Google Drive, dengan jam sinkronisasi terakhir. Ketuk untuk masuk atau menyinkronkan sekarang. Setelan › Google Drive: salinan 5 hari terakhir dan keluar.",
-      widget: "Widget: tekan lama area kosong di layar utama › Widget › DoFirst, lalu pilih \"Kerjakan\", \"Hari ini\", atau \"Matriks\". Ketuk lingkaran tugas untuk mencentangnya tanpa membuka app.",
+      widget: "Widget: tekan lama tempat kosong di layar utama › Widget › DoFirst, lalu pilih “Kerjakan”, “Hari ini”, atau “Matriks”. Ketuk lingkaran tugas dua kali untuk mencentangnya tanpa membuka aplikasi (sekali jika kamu memilih ketuk sekali).",
       calendar: "Ketuk ikon kalender bernomor di matriks untuk melihat tugas per bulan; ketuk hari untuk lini waktunya.",
       voice: "Ketuk mikrofon di samping + (atau tekan lama +) untuk mendikte tugas; di formulir, mikrofon di judul melakukan hal yang sama.",
       longPress: "Tekan lama sebuah tugas untuk mencentang langkahnya atau mengatur kemajuannya.",

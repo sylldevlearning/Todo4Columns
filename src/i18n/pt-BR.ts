@@ -232,6 +232,11 @@ export const ptBR: Translations = {
     appearanceAuto: "Automático",
     appearanceLight: "Claro",
     appearanceDark: "Escuro",
+    confirmDone: "Concluir uma tarefa",
+    confirmDoneHint: "Deslizar para a direita sempre conclui na hora.",
+    confirmDouble: "Toque duplo",
+    confirmDialog: "Janela de confirmação",
+    confirmSingle: "Toque simples",
     languageAuto: "Automático (idioma do celular)",
   },
 
@@ -384,6 +389,16 @@ export const ptBR: Translations = {
         title: "Idioma",
         body: "“Automático” segue o idioma do celular, ou o inglês se o DoFirst não estiver traduzido nele. Escolha um idioma para usá-lo sempre: tudo muda na hora, inclusive as notificações. Os títulos das suas tarefas não são traduzidos.",
         example: "num celular em sueco, o app aparece em inglês; escolha “Português (Brasil)” para mantê-lo em português.",
+      },
+      work: {
+        title: "Começar uma tarefa",
+        body: "“Começar” coloca a tarefa em andamento: um selo mostra isso no cartão e na matriz, e o tempo gasto é contado, mesmo com o app fechado. Só uma tarefa fica em andamento por vez. “Vou parar aqui” pergunta como você está, pelo que já fez ou pelo que falta, de 10 em 10 %, ou deixa você concluí-la.",
+        example: "comece “Escrever o relatório” e pare com “Faltam 30 %”: o cartão mostra 70 % e a ficha o tempo gasto.",
+      },
+      confirmDone: {
+        title: "Concluir uma tarefa",
+        body: "Para não concluir uma tarefa sem querer: com “Toque duplo” (padrão), toque no círculo, ele se preenche, e toque de novo em até 3 segundos. “Janela de confirmação” pergunta “Sim” ou “Não”, “Toque simples” conclui na hora. Deslizar para a direita sempre conclui na hora.",
+        example: "uma tarefa concluída por engano pode ser reaberta em “Concluídas”, no fim do quadrante.",
       },
       appearance: {
         title: "Aparência",
@@ -669,6 +684,38 @@ export const ptBR: Translations = {
     stepUnchecked: "Etapa desmarcada",
   },
 
+  // Travail sur une tâche : Commencer, J'arrête ici, temps passé (1.7)
+  work: {
+    start: "Começar",
+    stop: "Vou parar aqui",
+    startLabel: (title: string) => `Começar “${title}”`,
+    stopLabel: (title: string) => `Parar “${title}” aqui`,
+    inProgress: "Em andamento",
+    timeSpent: (duration: string) => `Tempo gasto: ${duration}`,
+    duration: (hours: number, minutes: number) =>
+      hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`,
+    sheetTitle: "Como você está?",
+    done: "Já fiz…",
+    left: "Falta…",
+    save: "Salvar",
+    finished: "Concluída",
+    stepsHint: "Com etapas, o progresso segue as etapas marcadas.",
+    switching: (title: string) => `Antes de começar “${title}”, diga como está a tarefa em andamento.`,
+    stillTitle: "Ainda está nela?",
+    stillBody: (title: string, duration: string) => `“${title}” está em andamento há ${duration}.`,
+    stillYes: "Sim, continuo",
+    stillNo: "Eu parei",
+    section: "Trabalho",
+  },
+
+  // Confirmation avant de terminer une tâche (1.7)
+  confirmDone: {
+    title: (title: string) => `Concluir “${title}”?`,
+    yes: "Sim",
+    no: "Não",
+    again: "Mais uma vez para concluir",
+  },
+
   splitModes: {
     label: "Distribuição",
     consecutive: "Dias seguidos",
@@ -816,10 +863,11 @@ export const ptBR: Translations = {
     gestures: {
       openQuadrant: "Toque num quadro da matriz para ver as tarefas dele.",
       add: "Toque no botão + para criar uma tarefa. A partir de um quadro, as chaves já vêm ajustadas para ele.",
-      check: "Toque no círculo de uma tarefa para marcar ou reabrir.",
+      check: "Toque no círculo de uma tarefa para concluí-la: por padrão, toque duas vezes (“Mais uma vez para concluir”). Ajustes › Concluir uma tarefa também oferece uma janela de confirmação ou um toque simples. Tocar no círculo de uma tarefa concluída a reabre.",
+      start: "“Começar” (no cartão, no painel do toque longo ou na ficha) coloca uma tarefa em andamento e conta o tempo gasto. “Vou parar aqui” pergunta como você está.",
       swipeRight: "Deslize uma tarefa para a direita para concluir.",
       swipeLeft: "Deslize uma tarefa para a esquerda para excluir.",
-      undo: "Depois de uma ação, “Desfazer” fica visível por 5 segundos para você voltar atrás.",
+      undo: "Depois de uma ação, “Desfazer” fica visível por 8 segundos para você voltar atrás (com um leitor de tela, até a próxima ação).",
       edit: "Toque numa tarefa para editar.",
       menu: "Toque em “…” numa tarefa para mudar de quadro ou iniciar um timer.",
       waiting: "Uma tarefa de “Fazer” ainda esperando depois do lembrete oferece “Adiar 1 h” e “Mover…”.",
@@ -827,7 +875,7 @@ export const ptBR: Translations = {
       late: "Passado o prazo, uma tarefa de “Agendar” vai sozinha para “Fazer”, com a etiqueta “Atrasada”. “Desfazer” devolve para “Agendar”. Dá para desativar isso nos Ajustes.",
       pastDue: "Com isso desativado, uma tarefa de “Agendar” com prazo vencido oferece “Mover para Fazer”.",
       recurrence: "Em “Agendar”, “Repetir” cria a próxima tarefa assim que você conclui esta. “Desfazer” remove; “Parar de repetir” fica na ficha da tarefa.",
-      done: "As tarefas concluídas vão para “Concluídas”, no fim de cada quadro. “Limpar concluídas” exclui todas.",
+      done: "Uma tarefa concluída não é apagada: ela vai para “Concluídas”, no fim do quadrante, onde você pode reabri-la. “Limpar concluídas” as exclui.",
       notification: "Numa notificação, “Feito” conclui a tarefa, “Adiar 1 h” adia o lembrete em uma hora e “Abrir” mostra o quadro dela. Cada botão abre o app.",
       balance: "Toque no cartão “Sua semana” para abrir o equilíbrio das últimas 5 semanas.",
       review: "Toque no ícone de calendário da matriz para fazer a revisão semanal quando quiser.",
@@ -836,7 +884,7 @@ export const ptBR: Translations = {
       nudge: "No lembrete de uma tarefa passada adiante, ou na etapa 3 da revisão, “Cobrar” prepara um lembrete curto para enviar.",
       backup: "Ajustes › Backup: “Exportar meus dados” cria um arquivo para guardar onde quiser; “Importar um backup” coloca de volta neste celular.",
       drive: "Ícone de nuvem da matriz: status da sincronização com o Google Drive, com o horário da última. Toque para se conectar ou sincronizar agora. Configurações › Google Drive: cópias dos últimos 5 dias e desconexão.",
-      widget: "Widgets: toque e segure um espaço vazio da tela inicial › Widgets › DoFirst e escolha “Fazer”, “Hoje” ou “Matriz”. Toque no círculo de uma tarefa para marcá-la sem abrir o app.",
+      widget: "Widgets: mantenha pressionado um espaço vazio da tela inicial › Widgets › DoFirst e escolha “Fazer”, “Hoje” ou “Matriz”. Toque duas vezes no círculo de uma tarefa para marcá-la sem abrir o app (uma vez se você escolheu o toque simples).",
       calendar: "Toque no ícone de calendário com números da matriz para ver suas tarefas mês a mês; toque em um dia para ver a linha do tempo.",
       voice: "Toque no microfone ao lado do + (ou mantenha o + pressionado) para ditar uma tarefa; na ficha, o microfone do título faz o mesmo.",
       longPress: "Mantenha uma tarefa pressionada para marcar as etapas ou ajustar o progresso.",
