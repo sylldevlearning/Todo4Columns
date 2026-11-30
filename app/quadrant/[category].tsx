@@ -15,6 +15,7 @@ import TaskQuickPanel from "../../src/components/TaskQuickPanel";
 import { CATEGORY_BY_KEY, isCategory } from "../../src/constants/categories";
 import { offerToFinishAfterStep } from "../../src/finishPrompt";
 import { useNow } from "../../src/hooks/useNow";
+import { useScreenReader } from "../../src/hooks/useScreenReader";
 import { useStableCallback } from "../../src/hooks/useStableCallback";
 import { RemovedTask } from "../../src/hooks/useTasks";
 import { t, useLanguage } from "../../src/i18n";
@@ -30,7 +31,8 @@ import {
 import { colors, fonts, TOUCH_SIZE, themedStyles, useScheme } from "../../src/theme";
 import { Task } from "../../src/types";
 
-const UNDO_DELAY_MS = 5000;
+// Bandeau « Annuler » : 8 s (1.7, 5 s avant) ; avec un lecteur d'écran, jusqu'à l'action suivante
+const UNDO_DELAY_MS = 8000;
 
 interface Undo {
   message: string;
@@ -70,6 +72,9 @@ export default function QuadrantScreen() {
   const [undo, setUndo] = useState<Undo | null>(null);
   const now = useNow();
   const undoTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const screenReader = useScreenReader();
+  const screenReaderRef = useRef(screenReader);
+  screenReaderRef.current = screenReader;
 
   useEffect(
     () => () => {
@@ -78,11 +83,13 @@ export default function QuadrantScreen() {
     []
   );
 
-  // Bandeau « Annuler » visible 5 s ; une nouvelle action remplace la précédente
+  // Bandeau « Annuler » visible 8 s, ou jusqu'à l'action suivante avec un lecteur d'écran (le
+  // temps de l'atteindre) ; une nouvelle action remplace la précédente
   const offerUndo = (message: string, run: () => void) => {
     if (undoTimeout.current) clearTimeout(undoTimeout.current);
+    undoTimeout.current = null;
     setUndo({ message, run });
-    undoTimeout.current = setTimeout(() => setUndo(null), UNDO_DELAY_MS);
+    if (!screenReaderRef.current) undoTimeout.current = setTimeout(() => setUndo(null), UNDO_DELAY_MS);
   };
 
   const restoreLater = (removed: RemovedTask[]) => () => store.restoreTasks(removed);
@@ -281,6 +288,11 @@ export default function QuadrantScreen() {
         category={category}
         onToggleStep={handleQuickStep}
         onSetProgress={handleSetProgress}
+        // Terminée depuis le panneau : il se ferme, la célébration et « Annuler » s'affichent dessous
+        onComplete={(id) => {
+          setQuickTaskId(null);
+          handleToggle(id);
+        }}
         onClose={() => setQuickTaskId(null)}
         undo={
           undo && {

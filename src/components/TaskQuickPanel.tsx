@@ -9,23 +9,36 @@ import { isAutoProgress, PROGRESS_VALUES, taskProgress } from "../progress";
 import { stepsOf } from "../steps";
 import { colors, fonts, TOUCH_SIZE, withAlpha, themedStyles } from "../theme";
 import { Task } from "../types";
+import { useConfirmDone } from "../confirmDone";
+import { useTaskActions } from "../store/TasksContext";
+import { useNow } from "../hooks/useNow";
+import { isInProgress, timeSpentOf } from "../work";
 import InfoButton from "./InfoButton";
 import ProgressBar from "./ProgressBar";
+import { formatTimeSpent, WorkBadge, WorkButton } from "./WorkBadge";
 
 interface Props {
   task: Task | null; // null : panneau fermé
   category: CategoryInfo;
   onToggleStep: (taskId: string, stepId: string) => void; // coche ou décoche en un geste
   onSetProgress: (taskId: string, percent: number) => void; // sans étapes : réglage à la main
+  onComplete: (taskId: string) => void; // « Terminer », après confirmation selon le réglage
   onClose: () => void;
   undo?: { message: string; onUndo: () => void } | null; // « Annuler » visible dans le panneau
 }
 
 // Panneau rapide ouvert par un appui long sur une carte : avancement en pourcentage et étapes à
 // cocher, sans ouvrir la fiche
-export default function TaskQuickPanel({ task, category, onToggleStep, onSetProgress, onClose, undo }: Props) {
+export default function TaskQuickPanel(props: Props) {
+  if (!props.task) return null;
+  return <QuickPanel {...props} task={props.task} />;
+}
+
+function QuickPanel({ task, category, onToggleStep, onSetProgress, onComplete, onClose, undo }: Props & { task: Task }) {
   const insets = useSafeAreaInsets();
-  if (!task) return null;
+  const { getSettings } = useTaskActions();
+  const confirm = useConfirmDone(() => getSettings().confirmDone);
+  const now = useNow();
   const steps = stepsOf(task);
   const percent = taskProgress(task) ?? 0;
   const auto = isAutoProgress(task);
@@ -42,6 +55,34 @@ export default function TaskQuickPanel({ task, category, onToggleStep, onSetProg
             <Ionicons name="close" size={22} color={colors.textMuted} />
           </Pressable>
         </View>
+
+        {!task.isDone && (
+          <View style={styles.workRow}>
+            <WorkButton task={task} category={category} onBeforeSheet={onClose} />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t.card.markDone(task.title)}
+              accessibilityHint={confirm.armed ? t.confirmDone.again : undefined}
+              onPress={() => confirm.request(task.title, () => onComplete(task.id))}
+              style={({ pressed }) => [styles.complete, pressed && styles.pressed]}
+              testID="quick-complete"
+            >
+              <View
+                style={[styles.circle, { borderColor: category.color }, confirm.armed && { backgroundColor: category.color }]}
+              />
+              <Text style={styles.completeText} numberOfLines={2}>
+                {confirm.armed ? t.confirmDone.again : t.card.complete}
+              </Text>
+            </Pressable>
+          </View>
+        )}
+        {isInProgress(task) ? (
+          <WorkBadge task={task} category={category} now={now} />
+        ) : (
+          (task.timeSpent ?? 0) > 0 && (
+            <Text style={styles.hint}>{t.work.timeSpent(formatTimeSpent(timeSpentOf(task, now)))}</Text>
+          )
+        )}
 
         <View style={styles.progressRow}>
           <Text style={styles.label}>{t.progress.label}</Text>
@@ -149,6 +190,34 @@ const styles = themedStyles(() =>
       height: TOUCH_SIZE,
       alignItems: "center",
       justifyContent: "center",
+    },
+    workRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10,
+    },
+    complete: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10,
+      minHeight: TOUCH_SIZE,
+      paddingHorizontal: 12,
+      borderRadius: 14,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    circle: {
+      width: 22,
+      height: 22,
+      borderRadius: 11,
+      borderWidth: 2,
+    },
+    completeText: {
+      flex: 1,
+      fontFamily: fonts.bold,
+      fontSize: 14,
+      color: colors.text,
     },
     progressRow: {
       flexDirection: "row",
