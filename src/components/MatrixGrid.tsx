@@ -7,6 +7,7 @@ import { isPriority } from "../review";
 import { stepProgress, stepsOf } from "../steps";
 import { colors, fonts, withAlpha, themedStyles } from "../theme";
 import { Category, Task } from "../types";
+import { isInProgress } from "../work";
 import { fitText } from "./fitText";
 import TaskChips from "./TaskChips";
 
@@ -26,12 +27,10 @@ function QuadrantCell({
   tasks: Task[]; // tâches non terminées du quadrant
   onPress: () => void;
 }) {
-  // Priorités de la semaine en tête de l'aperçu
+  // Tâche en cours, puis priorités de la semaine en tête de l'aperçu
   const now = Date.now();
-  const preview = [
-    ...tasks.filter((t) => isPriority(t, now)),
-    ...tasks.filter((t) => !isPriority(t, now)),
-  ].slice(0, PREVIEW_COUNT);
+  const rank = (task: Task) => (isInProgress(task) ? 0 : isPriority(task, now) ? 1 : 2);
+  const preview = [0, 1, 2].flatMap((r) => tasks.filter((t) => rank(t) === r)).slice(0, PREVIEW_COUNT);
   const others = tasks.length - preview.length;
 
   return (
@@ -70,6 +69,15 @@ function QuadrantCell({
           return (
             <View key={task.id} style={styles.previewTask}>
               <View style={styles.previewTitleRow}>
+                {isInProgress(task) && (
+                  <Ionicons
+                    name="play"
+                    size={11}
+                    color={category.textColor}
+                    accessibilityLabel={t.work.inProgress}
+                    testID={`matrix-work-${task.id}`}
+                  />
+                )}
                 {isPriority(task, now) && (
                   <Ionicons
                     name="star"

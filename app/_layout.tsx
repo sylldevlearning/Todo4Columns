@@ -12,6 +12,8 @@ import EscalationNotice from "../src/components/EscalationNotice";
 import LoadErrorGate from "../src/components/LoadErrorGate";
 import PermissionCard from "../src/components/PermissionCard";
 import ReviewPrompter from "../src/components/ReviewPrompter";
+import StillWorkingPrompt from "../src/components/StillWorkingPrompt";
+import WorkSheet from "../src/components/WorkSheet";
 import { removeExportedFiles } from "../src/backup";
 import { FirstLaunchOnboarding } from "../src/components/Onboarding";
 import { nudgeMessage, shareWhenActive } from "../src/delegation";
@@ -144,6 +146,8 @@ export default function RootLayout() {
             <EscalationNotice />
             <PermissionCard />
             <ReviewPrompter />
+            <WorkSheet />
+            <StillWorkingPrompt />
             <DriveSync />
             <SystemBars />
             <WidgetSync />
