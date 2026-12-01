@@ -872,7 +872,7 @@ export const itIT: Translations = {
       start: "«Inizia» (sulla scheda, nel pannello della pressione prolungata o nel dettaglio) mette un'attività in corso e conta il tempo impiegato. «Mi fermo qui» ti chiede a che punto sei.",
       swipeRight: "Scorri un'attività verso destra per completarla.",
       swipeLeft: "Scorri un'attività verso sinistra per eliminarla.",
-      undo: "Dopo un'azione, «Annulla» resta visibile per 8 secondi per tornare indietro (con uno screen reader, fino all'azione successiva).",
+      undo: "Dopo un'azione, «Annulla» resta visibile per 8 secondi per tornare indietro (60 secondi con uno screen reader).",
       edit: "Tocca un'attività per modificarla.",
       menu: "Tocca «…» su un'attività per spostarla in un altro riquadro o avviare un timer.",
       waiting: "Un'attività di «Fai» ancora in attesa dopo il promemoria offre «Rimanda 1 h» e «Sposta…».",

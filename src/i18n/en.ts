@@ -866,7 +866,7 @@ export const en: Translations = {
       start: "“Start” (on the card, in the press-and-hold panel or in the task sheet) marks a task as in progress and counts the time spent. “I'll stop here” asks where you're at.",
       swipeRight: "Swipe a task right to complete it.",
       swipeLeft: "Swipe a task left to delete it.",
-      undo: "After an action, “Undo” stays visible for 8 seconds so you can go back (with a screen reader, until your next action).",
+      undo: "After an action, “Undo” stays visible for 8 seconds so you can go back (60 seconds with a screen reader).",
       edit: "Tap a task to edit it.",
       menu: "Tap “…” on a task to move it to another box or start a timer.",
       waiting: "A “Do” task still waiting after its reminder offers “Snooze 1 h” and “Move…”.",

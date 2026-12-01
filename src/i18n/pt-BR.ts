@@ -867,7 +867,7 @@ export const ptBR: Translations = {
       start: "“Começar” (no cartão, no painel do toque longo ou na ficha) coloca uma tarefa em andamento e conta o tempo gasto. “Vou parar aqui” pergunta como você está.",
       swipeRight: "Deslize uma tarefa para a direita para concluir.",
       swipeLeft: "Deslize uma tarefa para a esquerda para excluir.",
-      undo: "Depois de uma ação, “Desfazer” fica visível por 8 segundos para você voltar atrás (com um leitor de tela, até a próxima ação).",
+      undo: "Depois de uma ação, “Desfazer” fica visível por 8 segundos para você voltar atrás (60 segundos com um leitor de tela).",
       edit: "Toque numa tarefa para editar.",
       menu: "Toque em “…” numa tarefa para mudar de quadro ou iniciar um timer.",
       waiting: "Uma tarefa de “Fazer” ainda esperando depois do lembrete oferece “Adiar 1 h” e “Mover…”.",

@@ -866,7 +866,7 @@ export const es: Translations = {
       start: "«Empezar» (en la tarjeta, en el panel de pulsación larga o en la ficha) pone una tarea en curso y cuenta el tiempo dedicado. «Lo dejo aquí» te pregunta cómo vas.",
       swipeRight: "Desliza una tarea a la derecha para terminarla.",
       swipeLeft: "Desliza una tarea a la izquierda para eliminarla.",
-      undo: "Después de una acción, «Deshacer» se queda visible 8 segundos para volver atrás (con un lector de pantalla, hasta la siguiente acción).",
+      undo: "Después de una acción, «Deshacer» se queda visible 8 segundos para volver atrás (60 segundos con un lector de pantalla).",
       edit: "Toca una tarea para editarla.",
       menu: "Toca «…» en una tarea para moverla a otra casilla o iniciar un temporizador.",
       waiting: "Una tarea «Hacer» que sigue sin respuesta tras su aviso ofrece «Posponer 1 h» y «Mover…».",

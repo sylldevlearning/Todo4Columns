@@ -59,6 +59,7 @@ const ACTION_NAMES = [
   "moveTask",
   "toggleDone",
   "completeTask",
+  "reopenTask",
   "snoozeTask",
   "setSnoozedUntil",
   "removeTask",

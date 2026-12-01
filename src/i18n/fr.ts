@@ -890,7 +890,7 @@ export const fr = {
       start: "« Commencer » (sur la carte, dans le panneau de l'appui long ou dans la fiche) met une tâche en cours et compte le temps passé. « J'arrête ici » te demande où tu en es.",
       swipeRight: "Glisse une tâche vers la droite pour la terminer.",
       swipeLeft: "Glisse une tâche vers la gauche pour la supprimer.",
-      undo: "Après une action, « Annuler » reste affiché 8 secondes pour revenir en arrière (avec un lecteur d'écran, jusqu'à l'action suivante).",
+      undo: "Après une action, « Annuler » reste affiché 8 secondes pour revenir en arrière (60 secondes avec un lecteur d'écran).",
       edit: "Touche une tâche pour la modifier.",
       menu: "Touche « … » sur une tâche pour la déplacer vers une autre case ou lancer un minuteur.",
       waiting: "Une tâche « Faire » restée sans réponse après sa relance propose « Reporter 1 h » et « Déplacer… ».",

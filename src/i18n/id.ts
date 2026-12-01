@@ -865,7 +865,7 @@ export const id: Translations = {
       start: "“Mulai” (di kartu, di panel tekan lama, atau di detail tugas) menandai tugas sedang dikerjakan dan menghitung waktu yang dipakai. “Berhenti di sini” menanyakan sejauh mana kamu.",
       swipeRight: "Geser tugas ke kanan untuk menyelesaikannya.",
       swipeLeft: "Geser tugas ke kiri untuk menghapusnya.",
-      undo: "Setelah sebuah tindakan, “Urungkan” tetap terlihat selama 8 detik agar kamu bisa membatalkannya (dengan pembaca layar, sampai tindakan berikutnya).",
+      undo: "Setelah sebuah tindakan, “Urungkan” tetap terlihat selama 8 detik agar kamu bisa membatalkannya (60 detik dengan pembaca layar).",
       edit: "Ketuk tugas untuk mengubahnya.",
       menu: "Ketuk “…” pada tugas untuk memindahkannya ke kotak lain atau memulai timer.",
       waiting: "Tugas “Kerjakan” yang masih menunggu setelah pengingatnya menawarkan “Tunda 1 jam” dan “Pindahkan…”.",

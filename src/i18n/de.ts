@@ -867,7 +867,7 @@ export const de: Translations = {
       start: "„Beginnen“ (auf der Karte, im Panel bei langem Drücken oder auf der Aufgabenseite) setzt eine Aufgabe auf „In Arbeit“ und zählt die Zeit. „Ich höre hier auf“ fragt, wie weit du bist.",
       swipeRight: "Wisch eine Aufgabe nach rechts, um sie zu erledigen.",
       swipeLeft: "Wisch eine Aufgabe nach links, um sie zu löschen.",
-      undo: "Nach einer Aktion bleibt „Rückgängig“ 8 Sekunden lang sichtbar, damit du sie zurücknehmen kannst (mit einem Screenreader bis zur nächsten Aktion).",
+      undo: "Nach einer Aktion bleibt „Rückgängig“ 8 Sekunden lang sichtbar, damit du sie zurücknehmen kannst (mit einem Screenreader 60 Sekunden).",
       edit: "Tipp auf eine Aufgabe, um sie zu bearbeiten.",
       menu: "Tipp bei einer Aufgabe auf „…“, um sie in ein anderes Feld zu verschieben oder einen Timer zu starten.",
       waiting: "Eine „Erledigen“-Aufgabe, die nach ihrer Erinnerung noch wartet, bietet „1 Std. später“ und „Verschieben…“ an.",

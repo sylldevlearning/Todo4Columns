@@ -866,7 +866,7 @@ export const tr: Translations = {
       start: "“Başla” (kartta, uzun basma panelinde ya da görev sayfasında) görevi devam ediyor yapar ve harcanan süreyi sayar. “Burada bırakıyorum” ne kadar ilerlediğini sorar.",
       swipeRight: "Bir görevi tamamlamak için sağa kaydır.",
       swipeLeft: "Bir görevi silmek için sola kaydır.",
-      undo: "Bir işlemden sonra “Geri al” 8 saniye görünür kalır, böylece vazgeçebilirsin (ekran okuyucuyla, bir sonraki işleme kadar).",
+      undo: "Bir işlemden sonra “Geri al” 8 saniye görünür kalır, böylece vazgeçebilirsin (ekran okuyucuyla 60 saniye).",
       edit: "Düzenlemek için göreve dokun.",
       menu: "Başka bir kutuya taşımak ya da zamanlayıcı başlatmak için görevdeki “…” simgesine dokun.",
       waiting: "Hatırlatmadan sonra hâlâ bekleyen bir “Yap” görevi “1 sa ertele” ve “Taşı…” seçeneklerini sunar.",

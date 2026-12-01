@@ -38,6 +38,8 @@ interface Props {
   category: CategoryInfo;
   // Cercle à cocher et glissement vers la droite ; anchor situe la carte pour la célébration
   onToggleDone: (id: string, anchor?: View | null) => void;
+  // Terminer après confirmation (cercle) : sans effet si la tâche est déjà terminée
+  onComplete: (id: string, anchor?: View | null) => void;
   onDelete: (id: string) => void; // glissement vers la gauche
   onPress: (id: string) => void; // ouvre la modification
   onOpenMenu: (id: string) => void;
@@ -55,6 +57,7 @@ export default React.memo(function TaskCard({
   task,
   category,
   onToggleDone,
+  onComplete,
   onDelete,
   onPress,
   onOpenMenu,
@@ -78,7 +81,9 @@ export default React.memo(function TaskCard({
   const confirm = useConfirmDone(() => getSettings().confirmDone);
   const onCircle = () => {
     if (task.isDone) return toggle();
-    confirm.request(task.title, toggle);
+    // Confirmé plus tard (fenêtre, second appui) : la tâche a pu être terminée entre-temps,
+    // terminer ne doit jamais la rouvrir
+    confirm.request(task.title, () => onComplete(task.id, wrapperRef.current));
   };
   // Double appui : le cercle se remplit pendant les 3 s laissées pour confirmer
   const fill = useSharedValue(0);
