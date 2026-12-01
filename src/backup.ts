@@ -9,6 +9,7 @@ import {
   seedLog,
 } from "./completionLog";
 import { parseStoredTasks, serializeTasks, TASKS_SCHEMA_VERSION } from "./migrations";
+import { closeSessionsAt } from "./work";
 import { parseReviewWeeksJson, REVIEW_LOG_KEY } from "./review";
 import { parseSettings, SETTINGS_KEY, SETTINGS_SCHEMA_VERSION, Settings } from "./settings";
 import { STORAGE_KEY } from "./storage";
@@ -121,11 +122,13 @@ export function parseBackup(json: string, now: number = Date.now()): ParsedBacku
     ? data.reviewWeeks.filter(isWeekKey)
     : [];
 
+  const createdAt = typeof data.createdAt === "number" ? data.createdAt : now;
   return {
     ok: true,
     backup: {
-      createdAt: typeof data.createdAt === "number" ? data.createdAt : now,
-      tasks: tasks.map((t) => ({ ...t, notificationIds: [] })),
+      createdAt,
+      // Séance en cours dans le fichier : close à sa date (le temps écoulé depuis ne compte pas)
+      tasks: closeSessionsAt(tasks, createdAt).map((t) => ({ ...t, notificationIds: [] })),
       settings: parseSettings(data.settings === undefined ? null : JSON.stringify(data.settings)),
       completions,
       reviewWeeks,
