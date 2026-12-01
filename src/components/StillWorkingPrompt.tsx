@@ -3,6 +3,7 @@ import { AppState } from "react-native";
 import { showAlert } from "../appWindows";
 import { isForeground } from "../hooks/useForeground";
 import { t } from "../i18n";
+import { waitForFirstSync } from "../sync/firstSync";
 import { TasksState, useTaskActions, useTasksSelector } from "../store/TasksContext";
 import { currentTask, STILL_WORKING_AFTER_MS } from "../work";
 import { askWhereYouAre } from "../workControl";
@@ -27,10 +28,19 @@ export default function StillWorkingPrompt() {
     ]);
   };
 
+  // Au lancement, la question attend la première synchronisation (compte Google Drive connecté) :
+  // la tâche a pu être arrêtée ou avancée sur un autre téléphone, et une réponse donnée ici
+  // avant écraserait cette version plus récente. La tâche en cours est relue ensuite.
   useEffect(() => {
     if (!ready || askedAtLaunch.current) return;
     askedAtLaunch.current = true;
-    ask();
+    let cancelled = false;
+    void waitForFirstSync().then(() => {
+      if (!cancelled) ask();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [ready]);
 
   useEffect(() => {
