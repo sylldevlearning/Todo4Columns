@@ -1,4 +1,5 @@
 import { parseProgress } from "./progress";
+import { automaticStamp } from "./sync/merge";
 import { Task } from "./types";
 
 // Travail sur une tâche (1.7) : « Commencer » la met en cours, « J'arrête ici » la met en pause
@@ -18,14 +19,40 @@ export function timeSpentOf(task: Pick<Task, "startedAt" | "timeSpent">, now: nu
   return typeof task.startedAt === "number" ? done + Math.max(0, now - task.startedAt) : done;
 }
 
+// La plus récemment commencée ; à égalité, choix fixe (identifiant le plus grand) pour que tous
+// les téléphones choisissent la même
+const startedLater = (a: Task, b: Task) => a.startedAt! > b.startedAt! || (a.startedAt === b.startedAt && a.id > b.id);
+
 // Tâche en cours (la plus récemment commencée si deux téléphones en ont commencé une chacun)
 export function currentTask(tasks: Task[]): Task | null {
   let current: Task | null = null;
   for (const task of tasks) {
-    if (isInProgress(task) && (current === null || task.startedAt! > current.startedAt!)) current = task;
+    if (isInProgress(task) && (current === null || startedLater(task, current))) current = task;
   }
   return current;
 }
+
+// Après une fusion (synchronisation) : une seule séance en cours, la plus récemment commencée.
+// Les autres sont closes à son startedAt (le moment où l'on est passé à elle), datées comme un
+// changement automatique : le même calcul sur tous les téléphones, donc la même version partout,
+// et le temps n'est jamais compté deux fois. Même liste si rien ne change.
+export function closeOtherSessions(tasks: Task[]): Task[] {
+  const current = currentTask(tasks);
+  const others = tasks.filter((t) => typeof t.startedAt === "number" && t !== current);
+  if (others.length === 0) return tasks;
+  // Pas de tâche en cours (terminées, archivées) : leurs séances s'arrêtent à leur propre début
+  const at = (t: Task) => (current ? current.startedAt! : t.startedAt!);
+  return tasks.map((t) =>
+    typeof t.startedAt === "number" && t !== current
+      ? { ...endSession(t, at(t)), modifiedAt: automaticStamp(t, at(t)) }
+      : t
+  );
+}
+
+// Retour à une copie (import d'une sauvegarde, copie Drive, copie de secours) : une séance en
+// cours dans la copie est close à la date de la copie, sinon le temps écoulé depuis serait compté
+export const closeSessionsAt = (tasks: Task[], at: number): Task[] =>
+  tasks.map((t) => (typeof t.startedAt === "number" ? endSession(t, at) : t));
 
 // Fin de la séance : temps ajouté au cumul, startedAt retiré (clé absente plutôt que null, pour
 // que la tâche ait le même contenu qu'avant d'être commencée)
