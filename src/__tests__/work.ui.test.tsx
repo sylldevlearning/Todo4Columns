@@ -17,7 +17,15 @@ import { CONFIRM_WINDOW_MS } from "../confirmDone";
 import { serializeTasks } from "../migrations";
 import { ConfirmDoneMode, DEFAULT_SETTINGS, saveSettings } from "../settings";
 import { STORAGE_KEY } from "../storage";
-import { TasksProvider, TasksState, useSettingsSelector, useTasksSelector } from "../store/TasksContext";
+import {
+  TaskActions,
+  TasksProvider,
+  TasksState,
+  useSettingsSelector,
+  useTaskActions,
+  useTasksSelector,
+} from "../store/TasksContext";
+import { expectFirstSync, markFirstSyncDone, resetFirstSyncForTests } from "../sync/firstSync";
 import { resetTombstonesForTests } from "../sync/localChanges";
 import { makeTask } from "../testing/makeTask";
 import { METRICS } from "../testing/metrics";
@@ -40,8 +48,10 @@ const MIN = 60 * 1000;
 const T0 = new Date(2026, 10, 30, 9, 0).getTime();
 
 let state: TasksState;
+let actions: TaskActions;
 function Grab() {
   state = useTasksSelector((s) => s);
+  actions = useTaskActions();
   return null;
 }
 function Celebrations({ children }: { children: React.ReactNode }) {
@@ -85,6 +95,7 @@ beforeEach(async () => {
 afterEach(() => {
   jest.useRealTimers();
   jest.restoreAllMocks();
+  resetFirstSyncForTests();
 });
 
 const TASKS = [
@@ -193,6 +204,23 @@ describe("Commencer / J'arrête ici", () => {
     expect(within(screen.getByTestId("work-sheet")).getByText("Temps passé : 2 h 0 min")).toBeOnTheScreen();
   });
 
+  // Revue 1.7.0, point 4
+  it("la question attend la première synchronisation, puis relit la tâche (arrêtée ailleurs : pas de question)", async () => {
+    expectFirstSync(async () => true);
+    setNow(T0 + 2 * 60 * MIN);
+    await openQuadrant([makeTask({ id: "a", title: "Rapport", category: "UI", startedAt: T0, modifiedAt: T0 })]);
+    await act(async () => {});
+    expect(alert).not.toHaveBeenCalled();
+    // La synchronisation apporte la version de l'autre téléphone : arrêtée à 70 %
+    const stopped = makeTask({ id: "a", title: "Rapport", category: "UI", progress: 70, timeSpent: 45 * MIN, modifiedAt: T0 + 45 * MIN });
+    await act(async () => {
+      await actions.applySynced({ tasks: [stopped], deleted: [], completions: [], removedCompletions: [], reviewWeeks: [] });
+    });
+    await act(async () => markFirstSyncDone());
+    expect(alert).not.toHaveBeenCalled();
+    expect(task("a")).toMatchObject({ progress: 70, timeSpent: 45 * MIN });
+  });
+
   it("aucune tâche en cours : pas de question à l'ouverture", async () => {
     await openQuadrant();
     expect(alert).not.toHaveBeenCalled();
@@ -258,6 +286,17 @@ describe("confirmation avant de terminer : cartes", () => {
     await fireEvent.press(circle());
     await fireEvent.press(screen.getByTestId("task-check-b"));
     expect(state.tasks.filter((t) => t.isDone)).toEqual([]);
+  });
+
+  // Revue 1.7.0, point 1
+  it("« Oui » après que la tâche a été terminée ailleurs : elle reste terminée, une seule entrée au journal", async () => {
+    await openQuadrant(TASKS, "dialog");
+    await fireEvent.press(screen.getByTestId("task-check-a"));
+    // Pendant la fenêtre : coche depuis un widget, une notification ou un autre téléphone
+    await act(async () => actions.completeTask("a"));
+    await pressAlertButton("Oui");
+    expect(task("a").isDone).toBe(true);
+    await waitFor(() => expect(state.completions).toHaveLength(1));
   });
 
   it("fenêtre de confirmation : « Terminer « Rapport » ? », Non ne change rien, Oui termine", async () => {
@@ -338,15 +377,37 @@ describe("bandeau « Annuler »", () => {
     expect(screen.queryByRole("button", { name: "Annuler" })).toBeNull();
   });
 
-  it("avec un lecteur d'écran : reste jusqu'à l'action suivante", async () => {
+  // Revue 1.7.0, point 2
+  it("avec un lecteur d'écran : 60 s au plus, et retiré si la tâche change ailleurs", async () => {
     jest.spyOn(AccessibilityInfo, "isScreenReaderEnabled").mockResolvedValue(true);
     jest.useFakeTimers({ doNotFake: ["Date"] });
     await openQuadrant(TASKS, "single");
     await fireEvent.press(screen.getByTestId("task-check-a"));
     await act(async () => {
-      jest.advanceTimersByTime(60 * 1000);
+      jest.advanceTimersByTime(30 * 1000);
     });
+    expect(screen.getByRole("button", { name: "Annuler" })).toBeOnTheScreen();
+    await act(async () => {
+      jest.advanceTimersByTime(30 * 1000);
+    });
+    expect(screen.queryByRole("button", { name: "Annuler" })).toBeNull();
+
+    // Terminée de nouveau, puis rouverte sur un autre téléphone : « Annuler » ne doit plus
+    // pouvoir la terminer ou la rouvrir à contretemps
+    await fireEvent.press(screen.getByTestId("task-check-b"));
+    expect(screen.getByRole("button", { name: "Annuler" })).toBeOnTheScreen();
+    setNow(Date.now() + 5000);
+    await act(async () => actions.reopenTask("b"));
+    expect(screen.queryByRole("button", { name: "Annuler" })).toBeNull();
+    expect(task("b").isDone).toBe(false);
+  });
+
+  it("« Annuler » d'une fin rouvre seulement si la tâche est encore terminée", async () => {
+    await openQuadrant(TASKS, "single");
+    await fireEvent.press(screen.getByTestId("task-check-a"));
+    // Rouverte puis terminée de nouveau dans la même milliseconde ailleurs (date inchangée)
+    await act(async () => actions.reopenTask("a"));
     await fireEvent.press(screen.getByRole("button", { name: "Annuler" }));
-    expect(task("a").isDone).toBe(false);
+    expect(task("a").isDone).toBe(false); // pas de bascule : rouvrir une tâche à faire ne fait rien
   });
 });

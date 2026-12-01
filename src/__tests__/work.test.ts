@@ -7,7 +7,7 @@ import { parseStoredTasks, serializeTasks, TASKS_SCHEMA_VERSION } from "../migra
 import { DEFAULT_SETTINGS } from "../settings";
 import { backupKeyFor, loadTasks, STORAGE_KEY } from "../storage";
 import { resetTombstonesForTests, stampChanges } from "../sync/localChanges";
-import { EMPTY_SYNC_DATA, mergeData, SyncData } from "../sync/merge";
+import { automaticStamp, EMPTY_SYNC_DATA, mergeData, SyncData } from "../sync/merge";
 import { buildSyncFile, parseSyncFile } from "../sync/syncFile";
 import { makeTask } from "../testing/makeTask";
 import { Task } from "../types";
@@ -19,6 +19,8 @@ import {
   pauseIn,
   progressFromChoice,
   startIn,
+  closeSessionsAt,
+  closeOtherSessions,
   timeSpentOf,
 } from "../work";
 import { requestStart, getStopRequest, closeWorkSheet } from "../workControl";
@@ -148,14 +150,29 @@ describe("schéma v9", () => {
     expect(y.timeSpent).toBe(1000);
   });
 
-  it("sauvegarde et import gardent la tâche en cours et le temps passé", () => {
+  it("sauvegarde et import gardent le temps passé", () => {
     const file = buildBackup(
-      { tasks: [makeTask({ id: "a", startedAt: T0, timeSpent: 12 * MIN })], settings: DEFAULT_SETTINGS, completions: [], reviewWeeks: [] },
+      { tasks: [makeTask({ id: "a", timeSpent: 12 * MIN, progress: 30 })], settings: DEFAULT_SETTINGS, completions: [], reviewWeeks: [] },
       T0
     );
     expect((file.tasks as { schemaVersion: number }).schemaVersion).toBe(9);
-    const parsed = parseBackup(JSON.stringify(file), T0);
-    expect(parsed.ok && parsed.backup.tasks[0]).toMatchObject({ startedAt: T0, timeSpent: 12 * MIN });
+    const parsed = parseBackup(JSON.stringify(file), T0 + 3 * 24 * 60 * MIN);
+    expect(parsed.ok && parsed.backup.tasks[0]).toMatchObject({ timeSpent: 12 * MIN, progress: 30 });
+  });
+
+  // Revue 1.7.0, point 5
+  it("import d'une sauvegarde faite pendant une tâche en cours : séance close à la date du fichier", () => {
+    const file = buildBackup(
+      { tasks: [makeTask({ id: "a", startedAt: T0, timeSpent: 12 * MIN })], settings: DEFAULT_SETTINGS, completions: [], reviewWeeks: [] },
+      T0 + 30 * MIN
+    );
+    // Importé trois jours plus tard : les trois jours ne comptent pas
+    const parsed = parseBackup(JSON.stringify(file), T0 + 3 * 24 * 60 * MIN);
+    const [task] = parsed.ok ? parsed.backup.tasks : [];
+    expect(task).not.toHaveProperty("startedAt");
+    expect(task.timeSpent).toBe(42 * MIN);
+    // Même règle pour une copie Drive ou la copie de secours (closeSessionsAt à leur date)
+    expect(closeSessionsAt([makeTask({ id: "b", startedAt: T0 })], T0 + 5 * MIN)[0]).toMatchObject({ timeSpent: 5 * MIN });
   });
 
   it("fichier d'une version plus récente (v10) : refusé plutôt que mal lu", () => {
@@ -237,5 +254,44 @@ describe("useTasks : startTask et stopTask", () => {
       expect(data.schemaVersion).toBe(9);
       expect(data.tasks.find((t: Task) => t.id === "b")).toMatchObject({ progress: 60, timeSpent: 20 * MIN });
     });
+  });
+});
+
+// Revue 1.7.0, point 3
+describe("après une synchronisation : une seule séance en cours", () => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+    jest.spyOn(console, "warn").mockImplementation(() => {});
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  it("x commencée ici, y commencée plus tard sur l'autre téléphone : x close à l'heure où y a commencé", async () => {
+    await AsyncStorage.setItem(
+      STORAGE_KEY,
+      serializeTasks([makeTask({ id: "x", startedAt: T0, modifiedAt: T0 }), makeTask({ id: "y", modifiedAt: 1 })])
+    );
+    jest.spyOn(Date, "now").mockReturnValue(T0 + 60 * MIN);
+    const { result } = await renderHook(() => useTasks());
+    await waitFor(() => expect(result.current.isLoaded).toBe(true));
+
+    const fromOther = makeTask({ id: "y", startedAt: T0 + 20 * MIN, modifiedAt: T0 + 20 * MIN });
+    await act(async () => {
+      await result.current.applySynced({ ...EMPTY_SYNC_DATA, tasks: [find(result.current.tasks, "x"), fromOther] });
+    });
+    const x = find(result.current.tasks, "x");
+    expect(x).not.toHaveProperty("startedAt");
+    expect(x.timeSpent).toBe(20 * MIN); // pas 60 min : le temps n'est pas compté deux fois
+    expect(x.modifiedAt).toBe(automaticStamp(makeTask({ modifiedAt: T0 }), T0 + 20 * MIN));
+    expect(result.current.tasks.filter(isInProgress).map((t) => t.id)).toEqual(["y"]);
+  });
+
+  it("le même résultat sur les deux téléphones, quel que soit l'ordre de la fusion", () => {
+    const a = [makeTask({ id: "x", startedAt: T0, modifiedAt: T0 }), makeTask({ id: "y", modifiedAt: 1 })];
+    const b = [makeTask({ id: "x", modifiedAt: 1 }), makeTask({ id: "y", startedAt: T0, modifiedAt: T0 })];
+    const onA = closeOtherSessions(mergeData({ ...EMPTY_SYNC_DATA, tasks: a }, { ...EMPTY_SYNC_DATA, tasks: b }, T0).tasks);
+    const onB = closeOtherSessions(mergeData({ ...EMPTY_SYNC_DATA, tasks: b }, { ...EMPTY_SYNC_DATA, tasks: a }, T0).tasks);
+    const sorted = (tasks: Task[]) => [...tasks].sort((p, q) => p.id.localeCompare(q.id));
+    expect(sorted(onA)).toEqual(sorted(onB));
+    expect(onA.filter(isInProgress)).toHaveLength(1); // même début : choix fixe (identifiant)
   });
 });
