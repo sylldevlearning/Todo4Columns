@@ -1,4 +1,6 @@
-# DoFirst (Todo4Columns) — État de la version 1.6.0
+# DoFirst (Todo4Columns) — État de la version 1.7.0
+
+> Mis à jour le 07/12/2026. **1.7.0 en préparation** sur la branche `version-1.7.0` (tâche en cours et temps passé, confirmation avant de terminer, « Annuler » à 8 s) ; revue faite et ses 5 points corrigés, chacun avec un test qui échoue sans sa correction ; test du calendrier à date figée. Vérifié : 1 020 tests Jest (71 suites), `tsc --noEmit`, `expo-doctor` 20/21 (seul échec : les 9 paquets Expo à mettre à jour, laissés pour une version de maintenance). Notes de version dans les 14 langues (`store/release-notes-*.txt`, de 140 à 455 caractères).
 
 > Mis à jour le 11/11/2026. **1.6.0 soumise à l'examen** (synchronisation Google Drive, widgets Android, thème clair) : branche `version-1.6.0` fusionnée dans `master`, tag `v1.6.0` (branches gardées).
 > **En production :** 1.6.0 (versionCode 12) soumise à l'examen le 11/11/2026 par `release:ship` (production 100 %, 14 fiches avec la synchronisation, les widgets et le thème clair, notes dans les 14 langues) ; relu par l'API : production `1.6.0 [12] completed`, 14 descriptions identiques aux fichiers. Précédente : 1.5.0 (versionCode 11). Avant chaque promotion : `node scripts/check-aab.mjs <app.aab>` (widgets et permissions).
@@ -47,6 +49,13 @@ Les données restent sur le téléphone, sans compte. L'app existe en 13 langues
   - icône nuage dans l'en-tête de la matrice ; à la connexion, « Fusionner (recommandé) », « Remplacer par Google Drive » (copie de secours) ou « Garder ce téléphone », récupération d'office si le téléphone est vide ; Réglages › Google Drive : Synchroniser maintenant, retour à une copie, synchronisation automatique, déconnexion, suppression des données en ligne ;
   - migration : la dernière sauvegarde de la 1.5 devient le point de départ (fusionnée, sauf si elle vient de ce téléphone : ses données sont alors déjà plus récentes) ; elle reste dans le Drive et est supprimée avec « Supprimer mes données en ligne ».
 - **1.6.0, widgets Android** (librairie `react-native-android-widget` 0.26.0, MIT, plugin Expo) : « Faire » (2×2 : nombre, 3 tâches, + et micro), « Aujourd'hui » (4×2 : échéances et étapes du jour, avec l'heure), « Matrice » (4×4 : 4 cases, nombre et tâches) ; redimensionnables, aperçus sans texte (`npm run assets:widgets`) ; liens profonds (fiche, nouvelle tâche, micro, case, calendrier) ; coche depuis « Faire » et « Aujourd'hui » (app ouverte : ses actions ; app fermée : mêmes règles sur les données enregistrées, `markDoneIn`, journal, rappels, `modifiedAt`) ; rafraîchis à chaque changement, au changement de langue ou de thème, à minuit (app ouverte) et toutes les heures pour « Aujourd'hui » ; noms du sélecteur dans les 13 langues (`plugins/withWidgetStrings.js`) ; point d'entrée `index.js` (gestionnaire des widgets).
+- **1.7.0** (en préparation) :
+  - tâche en cours : « Commencer » (carte, panneau de l'appui long, fiche) met la tâche en cours (badge « En cours » sur la carte, dans la fiche et la matrice), une seule à la fois ; « J'arrête ici » ouvre la feuille « Où en es-tu ? » (ce qui est fait ou ce qui reste, par pas de 10 %, ou terminer) ; temps passé cumulé, compté même app fermée ; question « Tu travailles toujours dessus ? » au retour dans l'app ;
+  - schéma des tâches v9 : `startedAt` et `timeSpent` (`src/work.ts`), synchronisés ;
+  - réglage « Terminer une tâche » (`confirmDone`, propre au téléphone) : double appui sur le cercle (par défaut, aussi pour qui met à jour), fenêtre de confirmation ou appui simple ; glisser vers la droite termine toujours directement ; widgets : double appui sur le rond ;
+  - bandeau « Annuler » affiché 8 s ;
+  - revue (5 points corrigés, un test chacun) : terminer appelle `completeTask` et ne rouvre jamais une tâche déjà terminée (`toggleDone` ne sert plus qu'à rouvrir) ; « Annuler » par opérations explicites (`reopenTask` si la tâche est encore terminée, `completeTask` si elle est encore à faire), 60 s au plus avec un lecteur d'écran, retiré si la tâche change ailleurs ; une seule séance en cours après une fusion (la plus ancienne close à l'heure où l'autre a commencé, même résultat dans les deux sens) ; « Tu travailles toujours dessus ? » attend la première synchronisation (`waitForFirstSync`) puis relit la tâche ; import, retour à une copie Drive et annulation d'un import closent la séance en cours à la date de la copie ;
+  - test du calendrier : date figée (l'échéance de 15 h passait dans « Faire » l'après-midi).
 - **1.6.0, thème clair** : Réglages › Apparence (Automatique par défaut, Clair, Sombre), à chaud, propre au téléphone ; toutes les couleurs dans `src/theme.ts` (`colors` et quadrants lus à chaque accès, `themedStyles`, écrans abonnés par `useScheme`) ; contraste au moins 4,5:1 vérifié par les tests (rouge « danger » du thème sombre éclairci) ; alertes et sélecteurs du système au même mode ; barres d'état et de navigation (`expo-system-ui`, `expo-navigation-bar`) ; écran de démarrage clair ou sombre ; widgets au thème de l'app ; captures claires possibles (`npm run screenshots -- --theme=light`, rangées à part).
 - **1.5.0** (soumise à l'examen le 09/11/2026) :
   - sauvegarde Google Drive facultative (Réglages › Google Drive) : connexion Google, dossier caché `appDataFolder` (scope `drive.appdata`), sauvegarde manuelle et automatique (au plus une par jour, au passage en arrière-plan, si les données ont changé), 5 dernières gardées, restauration avec aperçu et copie de secours, proposée après connexion si une sauvegarde existe, déconnexion, suppression de la sauvegarde en ligne ; textes dans les 13 langues ;
@@ -138,11 +147,11 @@ store/                  Notes de version (release-notes-<langue>.txt), règles d
 
 | Clé | Contenu |
 |---|---|
-| `TASKS_4COLS` | Tâches, schéma **v8** (`{ schemaVersion, tasks }` ; v8 : `progress`, avancement réglé à la main) |
+| `TASKS_4COLS` | Tâches, schéma **v9** (`{ schemaVersion, tasks }` ; v8 : `progress`, avancement réglé à la main ; v9 (1.7) : `startedAt`, début de la séance en cours, et `timeSpent`, temps des séances terminées en ms, tous deux facultatifs) |
 | `TASKS_4COLS_BACKUP_V1` … `V7` | Copie du format d'origine, écrite une seule fois avant chaque migration |
 | `TASKS_4COLS_CORRUPT_<date>` | Contenu illisible mis de côté |
 | `TASKS_4COLS_RECOVERY_DONE`, `TASKS_4COLS_RECOVERY_LOG` | Récupération des anciennes tâches |
-| `SETTINGS` | Réglages (schéma 1, champs ajoutés avec valeurs par défaut ; en 1.2.1, `firstUseAt` et `reviewAskedAt` optionnels pour la demande d'avis ; en 1.4, `language` : `"auto"` par défaut ou une langue ; en 1.6, `appearance` : `"auto"`, `"light"` ou `"dark"`) |
+| `SETTINGS` | Réglages (schéma 1, champs ajoutés avec valeurs par défaut ; en 1.2.1, `firstUseAt` et `reviewAskedAt` optionnels pour la demande d'avis ; en 1.4, `language` : `"auto"` par défaut ou une langue ; en 1.6, `appearance` : `"auto"`, `"light"` ou `"dark"` ; en 1.7, `confirmDone` : `"double"` par défaut, `"dialog"` ou `"single"`) |
 | `COMPLETION_LOG` | Journal `{ date, catégorie }` des tâches terminées, 26 semaines |
 | `WEEKLY_REVIEW_LOG` | Semaines où une revue a été faite |
 | `DRIVE_BACKUP` | Connexion Google Drive : compte connecté, synchronisation automatique (`autoBackup`, nom de la 1.5), `lastBackupAt` de la 1.5 (sert à reconnaître une sauvegarde faite par ce téléphone). À part des réglages : une restauration ne l'écrase pas |
@@ -238,7 +247,7 @@ En 1.6, `modifiedAt` (facultatif, même schéma v8) : absent des tâches enregis
 
 | Élément | Valeur |
 |---|---|
-| Version | **1.5.0** (`app.json`, `package.json`) |
+| Version | **1.7.0** (`app.json`, `package.json`) |
 | versionCode | Géré par EAS (`appVersionSource: remote`, `autoIncrement`), absent d'`app.json` |
 | Package Android | `com.saloum.sylla.matriceeisenhower` |
 | R8 / shrinkResources | Activés (`expo-build-properties`), règles keep pour gesture-handler, AsyncStorage, expo-localization |
@@ -297,6 +306,8 @@ Le prebuild montre ces directives de retrait ; la fusion finale des manifestes n
   - **Étape au titre vidé :** elle disparaît à l'enregistrement de la fiche, sans avertissement.
 
 - **À faire dans une version de maintenance :**
+  - **9 paquets Expo à mettre à jour** (correctifs du SDK 57, relevés le 07/12/2026 par `npx expo install --check` ; seul échec d'`expo-doctor`) : `expo` 57.0.32 → ~57.0.34, `expo-build-properties` 57.0.23 → ~57.0.24, `expo-constants` 57.0.23 → ~57.0.25, `expo-dev-client` 57.0.21 → ~57.0.22, `expo-linking` 57.0.13 → ~57.0.14, `expo-notifications` 57.0.25 → ~57.0.26, `expo-router` 57.0.30 → ~57.0.32, `expo-sharing` 57.0.25 → ~57.0.27, `expo-splash-screen` 57.0.11 → ~57.0.12. Non faits en 1.7.0 pour ne pas mêler des changements natifs aux nouveautés.
+  - **Test instable :** `driveSync.test.tsx` (« sans connexion ») a dépassé son délai une fois sur la suite complète (machine chargée), passe seul et à la relance.
   - **Message d'erreur de quota (scripts Play) :** une erreur 403 « Listing releases quota exceeded » (quota de `applications.tracks.releases.list`, appelé par la garde `scripts/play/guard.mjs`) s'affiche comme « Accès refusé : l'accès du compte de service n'est pas encore actif… », ce qui est faux. `explain()` (`scripts/play/lib.mjs`) doit reconnaître les erreurs de quota (`quota`, `rateLimitExceeded`, 429) et dire de réessayer plus tard ; la garde doit alors indiquer que la vérification des envois EAS n'a pas pu se faire (`eas status`, puis `--skip-upload-check` si aucun envoi n'est en cours).
   - **Avertissement Node DEP0190** : `spawnSync` avec `shell: true` et des arguments (garde, appel à `eas build:list`).
 
