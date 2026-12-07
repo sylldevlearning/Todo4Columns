@@ -1,4 +1,5 @@
-• Nouveau : synchronise tes tâches entre plusieurs téléphones avec Google Drive (facultatif)
-• Widgets sur l'écran d'accueil : « Faire », « Aujourd'hui » et « Matrice », coche une tâche sans ouvrir l'app
-• Thème clair : Réglages › Apparence (automatique, clair ou sombre)
-• Icône nuage sur la matrice : état de la synchronisation
+• Nouveau : « Commencer » met une tâche en cours ; « J'arrête ici » note où tu en es (ce que tu as fait ou ce qu'il te reste)
+• Temps passé sur chaque tâche, compté même app fermée
+• Plus de tâche terminée par accident : double appui sur le cercle (Réglages › Terminer une tâche : fenêtre de confirmation ou appui simple)
+• « Annuler » reste 8 secondes
+• Mets à jour DoFirst sur tous tes téléphones pour continuer la synchronisation

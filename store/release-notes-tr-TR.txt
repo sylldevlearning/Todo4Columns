@@ -1,4 +1,5 @@
-• Yeni: Görevlerini Google Drive ile birden fazla telefon arasında eşitle (isteğe bağlı)
-• Ana ekran widget'ları: "Yap", "Bugün" ve "Matris"; uygulamayı açmadan görevi işaretle
-• Açık tema: Ayarlar › Görünüm (otomatik, açık veya koyu)
-• Matristeki bulut simgesi: eşitleme durumu
+• Yeni: "Başla" görevi devam ediyor yapar; "Burada bırakıyorum" ne kadar ilerlediğini kaydeder (yaptığın ya da kalan kısım)
+• Her görevde harcanan süre, uygulama kapalıyken bile sayılır
+• Artık yanlışlıkla tamamlama yok: daireye çift dokun (Ayarlar › Görevi tamamlama: onay penceresi ya da tek dokunma)
+• "Geri al" 8 saniye görünür
+• Eşitlemenin sürmesi için DoFirst'ü tüm telefonlarında güncelle

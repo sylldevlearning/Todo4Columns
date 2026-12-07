@@ -1,4 +1,5 @@
-• Novo: sincronize suas tarefas entre vários celulares com o Google Drive (opcional)
-• Widgets na tela inicial: “Fazer”, “Hoje” e “Matriz”; marque uma tarefa sem abrir o app
-• Tema claro: Configurações › Aparência (automático, claro ou escuro)
-• Ícone de nuvem na matriz: status da sincronização
+• Novo: “Começar” coloca uma tarefa em andamento; “Vou parar aqui” anota como você está (o que já fez ou o que falta)
+• Tempo gasto em cada tarefa, contado mesmo com o app fechado
+• Nada de concluir sem querer: toque duplo no círculo (Ajustes › Concluir uma tarefa: janela de confirmação ou toque simples)
+• “Desfazer” fica 8 segundos
+• Atualize o DoFirst em todos os seus celulares para continuar sincronizando

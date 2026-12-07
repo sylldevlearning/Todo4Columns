@@ -1,4 +1,5 @@
-• Neu: Synchronisiere deine Aufgaben über Google Drive zwischen mehreren Handys (freiwillig)
-• Widgets für den Startbildschirm: „Erledigen“, „Heute“ und „Matrix“; Aufgaben abhaken, ohne die App zu öffnen
-• Helles Design: Einstellungen › Darstellung (automatisch, hell oder dunkel)
-• Wolkensymbol auf der Matrix: Stand der Synchronisierung
+• Neu: „Beginnen“ setzt eine Aufgabe auf „In Arbeit“; „Ich höre hier auf“ hält fest, wie weit du bist (Erledigtes oder Rest)
+• Aufgewendete Zeit pro Aufgabe, auch bei geschlossener App gezählt
+• Nichts mehr versehentlich erledigt: Doppeltippen auf den Kreis (Einstellungen › Aufgabe erledigen: Bestätigungsfenster oder einfaches Tippen)
+• „Rückgängig“ bleibt 8 Sekunden
+• Aktualisiere DoFirst auf all deinen Handys, damit die Synchronisierung weiterläuft
