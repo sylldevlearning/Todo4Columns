@@ -19,6 +19,7 @@ YOUR DAY AT A GLANCE
 MAKE PROGRESS STEP BY STEP
 • Break a task into steps to check off, with a progress %
 • No steps? Set the progress yourself from 0 to 100%
+• “Start” a task to track the time you spend on it; when you stop, note how far you got, and confirm before completing so nothing gets checked off by accident
 • Spread a project over sessions on the days you choose: consecutive days, Monday-Wednesday-Friday or specific dates
 • Press and hold a task to check its steps in one gesture
 

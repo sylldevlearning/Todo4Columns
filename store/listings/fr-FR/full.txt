@@ -19,6 +19,7 @@ TA JOURNÉE EN UN COUP D’ŒIL
 AVANCE PAS À PAS
 • Découpe une tâche en étapes à cocher, avec le % d’avancement
 • Sans étapes, règle l’avancement toi-même de 0 à 100 %
+• « Commencer » une tâche compte le temps passé ; à l’arrêt, note où tu en es, et confirme avant de terminer pour ne rien cocher par accident
 • Répartis un projet en séances sur des jours choisis : jours d’affilée, lundi-mercredi-vendredi ou dates précises
 • Garde le doigt sur une tâche pour cocher ses étapes en un geste
 

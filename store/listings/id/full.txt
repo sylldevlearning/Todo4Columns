@@ -19,6 +19,7 @@ HARIMU SEKILAS PANDANG
 MAJU SELANGKAH DEMI SELANGKAH
 • Pecah tugas menjadi langkah yang bisa dicentang, dengan % kemajuan
 • Tanpa langkah, atur sendiri kemajuannya dari 0 sampai 100%
+• "Mulai" tugas untuk menghitung waktu yang dipakai; saat berhenti, catat sejauh mana kamu, dan konfirmasi sebelum menyelesaikan agar tak ada yang tercentang tanpa sengaja
 • Bagi proyek ke beberapa sesi di hari pilihanmu: hari berturut-turut, Senin-Rabu-Jumat, atau tanggal tertentu
 • Tekan lama sebuah tugas untuk mencentang langkahnya sekali gerak
 

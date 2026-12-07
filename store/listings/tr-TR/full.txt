@@ -19,6 +19,7 @@ GÜNÜN BİR BAKIŞTA
 ADIM ADIM İLERLE
 • Bir görevi işaretlenebilir adımlara böl, ilerlemeyi % olarak gör
 • Adım yoksa ilerlemeyi %0 ile %100 arasında kendin ayarla
+• Bir göreve "Başla" ve harcadığın süre sayılsın; bırakırken ne kadar ilerlediğini kaydet, tamamlamadan önce onayla, yanlışlıkla işaretleme olmasın
 • Bir projeyi seçtiğin günlere oturumlarla yay: art arda günler, pazartesi-çarşamba-cuma ya da belirli tarihler
 • Adımlarını tek hareketle işaretlemek için göreve uzun bas
 

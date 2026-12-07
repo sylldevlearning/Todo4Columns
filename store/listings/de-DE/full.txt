@@ -19,6 +19,7 @@ DEIN TAG AUF EINEN BLICK
 SCHRITT FÜR SCHRITT VORAN
 • Teile eine Aufgabe in Schritte zum Abhaken, mit Fortschritt in %
 • Ohne Schritte stellst du den Fortschritt selbst ein, von 0 bis 100 %
+• „Beginnen“ zählt die Zeit, die du an einer Aufgabe arbeitest; beim Aufhören notierst du, wie weit du bist, und eine Bestätigung vor dem Erledigen verhindert versehentliches Abhaken
 • Verteile ein Projekt in Einheiten auf die Tage deiner Wahl: aufeinanderfolgende Tage, Montag-Mittwoch-Freitag oder bestimmte Daten
 • Halte eine Aufgabe gedrückt, um ihre Schritte mit einer Geste abzuhaken
 
