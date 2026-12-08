@@ -61,6 +61,8 @@ describe("célébration dans l'écran du quadrant", () => {
 
   it("cocher une tâche : célébration et bandeau « Annuler » visibles ensemble", async () => {
     await openQuadrant();
+    // Double appui (réglage par défaut) : deux appuis sur le cercle
+    await fireEvent.press(screen.getByLabelText("Marquer « Appeler le client » comme terminée"));
     await fireEvent.press(screen.getByLabelText("Marquer « Appeler le client » comme terminée"));
 
     expect(celebrationMessage()).toBeOnTheScreen();
@@ -71,6 +73,8 @@ describe("célébration dans l'écran du quadrant", () => {
 
   it("« Annuler » fait disparaître la célébration et rouvre la tâche", async () => {
     await openQuadrant();
+    // Double appui (réglage par défaut) : deux appuis sur le cercle
+    await fireEvent.press(screen.getByLabelText("Marquer « Appeler le client » comme terminée"));
     await fireEvent.press(screen.getByLabelText("Marquer « Appeler le client » comme terminée"));
     expect(celebrationMessage()).toBeOnTheScreen();
 
@@ -101,6 +105,10 @@ describe("célébration dans l'écran du quadrant", () => {
     await openQuadrant();
     // Laisse TasksProvider relire les réglages enregistrés
     await act(async () => {});
+
+    // Double appui (réglage par défaut) : deux appuis sur le cercle
+
+    await fireEvent.press(screen.getByLabelText("Marquer « Appeler le client » comme terminée"));
 
     await fireEvent.press(screen.getByLabelText("Marquer « Appeler le client » comme terminée"));
     expect(screen.getByText("Tâche terminée")).toBeOnTheScreen();

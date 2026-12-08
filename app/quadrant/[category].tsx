@@ -15,6 +15,7 @@ import TaskQuickPanel from "../../src/components/TaskQuickPanel";
 import { CATEGORY_BY_KEY, isCategory } from "../../src/constants/categories";
 import { offerToFinishAfterStep } from "../../src/finishPrompt";
 import { useNow } from "../../src/hooks/useNow";
+import { useScreenReader } from "../../src/hooks/useScreenReader";
 import { useStableCallback } from "../../src/hooks/useStableCallback";
 import { RemovedTask } from "../../src/hooks/useTasks";
 import { t, useLanguage } from "../../src/i18n";
@@ -28,13 +29,20 @@ import {
   useTasksSelector,
 } from "../../src/store/TasksContext";
 import { colors, fonts, TOUCH_SIZE, themedStyles, useScheme } from "../../src/theme";
+import { modifiedAtOf } from "../../src/sync/merge";
 import { Task } from "../../src/types";
 
-const UNDO_DELAY_MS = 5000;
+// Bandeau « Annuler » : 8 s (1.7, 5 s avant) ; 60 s avec un lecteur d'écran (le temps de l'atteindre)
+const UNDO_DELAY_MS = 8000;
+const UNDO_SCREEN_READER_MS = 60 * 1000;
 
 interface Undo {
   message: string;
   run: () => void;
+  // Tâche concernée : modifiée ailleurs après l'action (synchronisation, widget, notification,
+  // fiche), le bandeau est retiré, « Annuler » agirait sur une autre version
+  taskId: string | null;
+  at: number; // moment de l'action
 }
 
 // Lignes de la liste : tâches à faire (ou message vide), puis section « Terminées »
@@ -70,6 +78,9 @@ export default function QuadrantScreen() {
   const [undo, setUndo] = useState<Undo | null>(null);
   const now = useNow();
   const undoTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const screenReader = useScreenReader();
+  const screenReaderRef = useRef(screenReader);
+  screenReaderRef.current = screenReader;
 
   useEffect(
     () => () => {
@@ -78,26 +89,59 @@ export default function QuadrantScreen() {
     []
   );
 
-  // Bandeau « Annuler » visible 5 s ; une nouvelle action remplace la précédente
-  const offerUndo = (message: string, run: () => void) => {
+  // Bandeau « Annuler » visible 8 s, ou 60 s avec un lecteur d'écran ; une nouvelle action
+  // remplace la précédente
+  const offerUndo = (message: string, run: () => void, taskId: string | null = null) => {
     if (undoTimeout.current) clearTimeout(undoTimeout.current);
-    setUndo({ message, run });
-    undoTimeout.current = setTimeout(() => setUndo(null), UNDO_DELAY_MS);
+    setUndo({ message, run, taskId, at: Date.now() });
+    undoTimeout.current = setTimeout(
+      () => setUndo(null),
+      screenReaderRef.current ? UNDO_SCREEN_READER_MS : UNDO_DELAY_MS
+    );
   };
+  // Tâche modifiée depuis l'action (ou supprimée) : le bandeau n'a plus lieu d'être
+  const undoStale = useTasksSelector(({ tasks: all }) => {
+    if (!undo || undo.taskId === null) return false;
+    const task = all.find((x) => x.id === undo.taskId);
+    return !task || modifiedAtOf(task) > undo.at;
+  });
+  useEffect(() => {
+    if (undoStale) setUndo(null);
+  }, [undoStale]);
 
   const restoreLater = (removed: RemovedTask[]) => () => store.restoreTasks(removed);
 
-  // Actions des cartes : identité fixe pour que seules les cartes modifiées se re-rendent
+  // État actuel d'une tâche, relu au moment de l'action (une confirmation a pu laisser passer
+  // une synchronisation, une coche depuis un widget ou une notification)
+  const current = (id: string) => store.getTasksState().tasks.find((x) => x.id === id);
+
+  // Terminer (cercle confirmé, panneau rapide, glissement) : sans effet si la tâche est déjà
+  // terminée. « Annuler » la rouvre seulement si elle l'est encore.
+  const handleComplete = useStableCallback((id: string, anchor?: View | null) => {
+    const task = current(id);
+    if (!task || task.isDone) return;
+    store.completeTask(id);
+    // « Annuler » fait disparaître la célébration
+    const celebrationId = celebration.celebrate(task.category, anchor);
+    offerUndo(
+      t.undo.completed,
+      () => {
+        if (celebrationId !== null) celebration.dismiss(celebrationId);
+        store.reopenTask(id);
+      },
+      id
+    );
+  });
+
+  // Actions des cartes : identité fixe pour que seules les cartes modifiées se re-rendent.
+  // Rouvrir une tâche terminée ; sinon, la terminer. « Annuler » d'une réouverture ne termine que
+  // si la tâche est encore à faire.
   const handleToggle = useStableCallback((id: string, anchor?: View | null) => {
-    const task = tasks.find((t) => t.id === id);
+    const task = current(id);
     if (!task) return;
-    store.toggleDone(id);
-    // Célébration seulement quand la tâche passe à « terminée » ; « Annuler » la fait disparaître
-    const celebrationId = task.isDone ? null : celebration.celebrate(task.category, anchor);
-    offerUndo(task.isDone ? t.undo.reopened : t.undo.completed, () => {
-      if (celebrationId !== null) celebration.dismiss(celebrationId);
-      store.toggleDone(id);
-    });
+    if (!task.isDone) return handleComplete(id, anchor);
+    store.reopenTask(id);
+    offerUndo(t.undo.reopened, () => store.completeTask(id), id);
   });
 
   // Étape cochée depuis la carte : petite célébration et « Annuler ». La dernière propose de
@@ -107,18 +151,15 @@ export default function QuadrantScreen() {
     if (!task || stepsOf(task).every((s) => s.id !== stepId || s.done)) return;
     store.toggleStep(taskId, stepId);
     const stepCelebration = celebration.celebrateStep(task.category);
-    offerUndo(t.undo.stepDone, () => {
-      if (stepCelebration !== null) celebration.dismiss(stepCelebration);
-      store.toggleStep(taskId, stepId);
-    });
-    offerToFinishAfterStep(stepsOf(task), stepId, () => {
-      store.completeTask(taskId);
-      const celebrationId = celebration.celebrate(task.category);
-      offerUndo(t.undo.completed, () => {
-        if (celebrationId !== null) celebration.dismiss(celebrationId);
-        store.toggleDone(taskId);
-      });
-    });
+    offerUndo(
+      t.undo.stepDone,
+      () => {
+        if (stepCelebration !== null) celebration.dismiss(stepCelebration);
+        store.toggleStep(taskId, stepId);
+      },
+      taskId
+    );
+    offerToFinishAfterStep(stepsOf(task), stepId, () => handleComplete(taskId));
   });
 
   // Panneau rapide (appui long) : une étape cochée passe par le même chemin que depuis la carte ;
@@ -182,6 +223,7 @@ export default function QuadrantScreen() {
   const cardProps = {
     category,
     onToggleDone: handleToggle,
+    onComplete: handleComplete,
     onDelete: handleDelete,
     onPress: openEdit,
     onOpenMenu: setMenuTaskId,
@@ -281,6 +323,11 @@ export default function QuadrantScreen() {
         category={category}
         onToggleStep={handleQuickStep}
         onSetProgress={handleSetProgress}
+        // Terminée depuis le panneau : il se ferme, la célébration et « Annuler » s'affichent dessous
+        onComplete={(id) => {
+          setQuickTaskId(null);
+          handleComplete(id);
+        }}
         onClose={() => setQuickTaskId(null)}
         undo={
           undo && {

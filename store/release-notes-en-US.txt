@@ -1,4 +1,5 @@
-• New: sync your tasks between several phones with Google Drive (optional)
-• Home screen widgets: "Do", "Today" and "Matrix"; check off a task without opening the app
-• Light theme: Settings › Appearance (automatic, light or dark)
-• Cloud icon on the matrix: sync status
+• New: "Start" marks a task as in progress; "I'll stop here" records where you're at (what you've done or what's left)
+• Time spent on each task, counted even with the app closed
+• No more tasks completed by accident: double tap the circle (Settings › Completing a task: confirmation window or single tap)
+• "Undo" stays for 8 seconds
+• Update DoFirst on all your phones to keep syncing

@@ -1,19 +1,24 @@
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useEffect } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
-import { useLanguage } from "../src/i18n";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { t, useLanguage } from "../src/i18n";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useCelebration } from "../src/celebration/CelebrationProvider";
 import TaskForm, { TaskFormValues } from "../src/components/TaskForm";
 import { useWindowOpen } from "../src/appWindows";
-import { isCategory } from "../src/constants/categories";
+import { CATEGORY_BY_KEY, isCategory } from "../src/constants/categories";
+import InfoButton from "../src/components/InfoButton";
+import { formatTimeSpent, WorkBadge, WorkButton } from "../src/components/WorkBadge";
+import { useNow } from "../src/hooks/useNow";
+import { Task } from "../src/types";
+import { isInProgress, timeSpentOf } from "../src/work";
 import { useFocusedFieldScroll } from "../src/hooks/useFocusedFieldScroll";
 import { openSystemSettings } from "../src/notifications/setup";
 import { usePermissionState } from "../src/notifications/usePermissionState";
 import { hasReminder } from "../src/reminders";
 import { useSettings, useTaskActions, useTasksSelector } from "../src/store/TasksContext";
-import { colors, themedStyles, useScheme } from "../src/theme";
+import { colors, fonts, themedStyles, useScheme } from "../src/theme";
 
 // Fiche (formSheet) de création ou de modification d'une tâche
 // Paramètres : id (modification) ou category (création depuis un quadrant)
@@ -73,6 +78,7 @@ export default function TaskSheet() {
         automaticallyAdjustKeyboardInsets
       >
         <View ref={contentRef} onTouchEnd={onTouchEnd}>
+          {task && <WorkSection task={task} />}
           <TaskForm
             task={task}
             initialCategory={isCategory(category) ? category : undefined}
@@ -93,10 +99,57 @@ export default function TaskSheet() {
   );
 }
 
+// Travail sur la tâche : en cours ou non, temps passé, « Commencer » / « J'arrête ici »
+function WorkSection({ task }: { task: Task }) {
+  const now = useNow();
+  const category = CATEGORY_BY_KEY[task.category];
+  const spent = timeSpentOf(task, now);
+  if (task.isDone && spent === 0) return null;
+  return (
+    <View style={styles.work} testID="work-section">
+      <View style={styles.workHeader}>
+        <Text style={styles.workTitle}>{t.work.section}</Text>
+        <InfoButton info="work" />
+      </View>
+      {isInProgress(task) ? (
+        <WorkBadge task={task} category={category} now={now} />
+      ) : (
+        spent > 0 && <Text style={styles.workSpent}>{t.work.timeSpent(formatTimeSpent(spent))}</Text>
+      )}
+      {!task.isDone && (
+        <View style={styles.workButton}>
+          <WorkButton task={task} category={category} />
+        </View>
+      )}
+    </View>
+  );
+}
+
 const styles = themedStyles(() =>
   StyleSheet.create({
     root: {
       flex: 1,
+    },
+    work: {
+      marginBottom: 20,
+      gap: 6,
+    },
+    workHeader: {
+      flexDirection: "row",
+      alignItems: "center",
+    },
+    workTitle: {
+      fontFamily: fonts.bold,
+      fontSize: 14,
+      color: colors.text,
+    },
+    workSpent: {
+      fontFamily: fonts.medium,
+      fontSize: 13,
+      color: colors.textMuted,
+    },
+    workButton: {
+      flexDirection: "row",
     },
     sheet: {
       backgroundColor: colors.surface,

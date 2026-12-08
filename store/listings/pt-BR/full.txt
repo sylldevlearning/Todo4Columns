@@ -19,6 +19,7 @@ SEU DIA NUM PISCAR DE OLHOS
 AVANCE PASSO A PASSO
 • Divida uma tarefa em etapas para marcar, com o % de progresso
 • Sem etapas, ajuste o progresso você mesmo de 0 a 100%
+• “Começar” uma tarefa conta o tempo gasto; ao parar, anote como você está, e confirme antes de concluir para não marcar nada sem querer
 • Distribua um projeto em sessões nos dias que escolher: dias seguidos, segunda-quarta-sexta ou datas específicas
 • Mantenha uma tarefa pressionada para marcar as etapas num gesto
 

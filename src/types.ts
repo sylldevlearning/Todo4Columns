@@ -61,4 +61,8 @@ export interface Task extends ReminderFields {
   // changement de contenu, y compris ceux qui ne touchent pas à updatedAt (étapes, priorité,
   // report…). Absente des tâches enregistrées avant la 1.6 : voir modifiedAtOf (src/sync/merge.ts).
   modifiedAt?: number;
+  // Travail sur la tâche (1.7, schéma v9, src/work.ts) : début de la séance en cours (absent :
+  // pas en cours) et temps des séances terminées en ms (absent : 0)
+  startedAt?: number;
+  timeSpent?: number;
 }

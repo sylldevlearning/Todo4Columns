@@ -22,6 +22,7 @@ import { loadReviewWeeks, saveReviewWeeks } from "../review";
 import { noteUndo } from "../reviewPrompt";
 import { TaskActions, useTaskActions } from "../store/TasksContext";
 import { showAlert } from "../appWindows";
+import { closeSessionsAt } from "../work";
 
 // Données à sauvegarder, lues au moment de la sauvegarde (export ou Google Drive)
 export async function collectBackupContent(actions: TaskActions): Promise<Omit<BackupContent, "createdAt">> {
@@ -114,7 +115,10 @@ export function useBackup() {
       if (lastImport?.origin === "sync") {
         await restoreByMerge();
       } else {
-        const previous = await readPreImportCopy();
+        // Retour aux données d'avant l'import : une séance en cours à ce moment est close à la
+        // date de la copie (le temps écoulé depuis ne compte pas)
+        const copy = await readPreImportCopy();
+        const previous = { ...copy, tasks: closeSessionsAt(copy.tasks, copy.createdAt) };
         await writeImported(previous);
         await removePreImportCopy();
         replaceInMemory(previous);

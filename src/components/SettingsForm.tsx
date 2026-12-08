@@ -10,7 +10,7 @@ import {
   PLAN_REMINDER_OPTIONS,
   ReminderOption,
 } from "../reminders";
-import { Settings } from "../settings";
+import { CONFIRM_DONE_MODES, Settings } from "../settings";
 import { colors, fonts, TOUCH_SIZE, themedStyles, APPEARANCES } from "../theme";
 import { Task } from "../types";
 import InfoButton, { InfoKey } from "./InfoButton";
@@ -26,6 +26,12 @@ const APPEARANCE_OPTIONS: ReminderOption[] = [
   translated(() => t.settings.appearanceAuto, 0),
   translated(() => t.settings.appearanceLight, 1),
   translated(() => t.settings.appearanceDark, 2),
+];
+// Terminer une tâche : double appui (par défaut), fenêtre de confirmation, appui simple
+const CONFIRM_DONE_OPTIONS: ReminderOption[] = [
+  translated(() => t.settings.confirmDouble, 0),
+  translated(() => t.settings.confirmDialog, 1),
+  translated(() => t.settings.confirmSingle, 2),
 ];
 // Jours de la revue, du lundi au dimanche (0 = dimanche)
 const REVIEW_DAY_OPTIONS: ReminderOption[] = [1, 2, 3, 4, 5, 6, 0].map((day) =>
@@ -247,6 +253,16 @@ export default function SettingsForm({
           onChange={(v) => v !== null && set("appearance", APPEARANCES[v])}
           {...pills(doIt)}
         />
+      </Section>
+
+      <Section title={t.settings.confirmDone} info="confirmDone">
+        <OptionPills
+          options={CONFIRM_DONE_OPTIONS}
+          value={CONFIRM_DONE_MODES.indexOf(settings.confirmDone)}
+          onChange={(v) => v !== null && set("confirmDone", CONFIRM_DONE_MODES[v])}
+          {...pills(doIt)}
+        />
+        <Text style={styles.hint}>{t.settings.confirmDoneHint}</Text>
       </Section>
 
       <Section title={t.settings.defaults}>

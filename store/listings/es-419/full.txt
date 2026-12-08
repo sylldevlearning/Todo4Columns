@@ -19,6 +19,7 @@ TU DÍA DE UN VISTAZO
 AVANZA PASO A PASO
 • Divide una tarea en pasos para marcar, con el % de avance
 • Sin pasos, ajusta tú el avance de 0 a 100 %
+• «Empezar» una tarea cuenta el tiempo dedicado; al parar, anota cómo vas, y confirma antes de terminar para no marcar nada por accidente
 • Reparte un proyecto en sesiones los días que elijas: días seguidos, lunes-miércoles-viernes o fechas específicas
 • Mantén presionada una tarea para marcar sus pasos con un gesto
 

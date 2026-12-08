@@ -195,13 +195,40 @@ describe("frise horaire", () => {
 });
 
 describe("écran Calendrier", () => {
-  const today = dayKey(Date.now());
+  // Date figée (mercredi 18 novembre 2026, 8:00) : avec l'heure réelle, l'échéance de 15 h de
+  // « Dentiste » était dépassée l'après-midi et la tâche basculait dans « Faire »
+  const FIXED = new Date(2026, 10, 18, 8, 0).getTime();
+  const today = dayKey(FIXED);
   const tomorrow = addDays(today, 1);
   const todayAt = (h: number) => {
-    const d = new Date();
+    const d = new Date(FIXED);
     d.setHours(h, 0, 0, 0);
     return d.getTime();
   };
+
+  // Seule la date est simulée : les minuteries restent réelles
+  beforeEach(() => {
+    jest.useFakeTimers({
+      now: FIXED,
+      doNotFake: [
+        "hrtime",
+        "nextTick",
+        "performance",
+        "queueMicrotask",
+        "requestAnimationFrame",
+        "cancelAnimationFrame",
+        "requestIdleCallback",
+        "cancelIdleCallback",
+        "setImmediate",
+        "clearImmediate",
+        "setInterval",
+        "clearInterval",
+        "setTimeout",
+        "clearTimeout",
+      ],
+    });
+  });
+  afterEach(() => jest.useRealTimers());
 
   beforeEach(async () => {
     await AsyncStorage.clear();

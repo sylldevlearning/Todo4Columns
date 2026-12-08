@@ -63,7 +63,7 @@ describe("schéma v8", () => {
       { tasks: [makeTask({ id: "a", title: "Rapport", category: "INU", progress: 70 })], settings: DEFAULT_SETTINGS, completions: [], reviewWeeks: [] },
       1
     );
-    expect((file.tasks as { schemaVersion: number }).schemaVersion).toBe(8);
+    expect((file.tasks as { schemaVersion: number }).schemaVersion).toBe(9);
     const parsed = parseBackup(JSON.stringify(file));
     expect(parsed.ok && parsed.backup.tasks[0].progress).toBe(70);
   });

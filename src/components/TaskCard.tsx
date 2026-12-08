@@ -1,12 +1,14 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Haptics from "expo-haptics";
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withSpring,
+  withTiming,
+  Easing,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { CategoryInfo } from "../constants/categories";
@@ -24,6 +26,9 @@ import TaskChips from "./TaskChips";
 import ProgressBar from "./ProgressBar";
 import { taskProgress } from "../progress";
 import { stepsOf } from "../steps";
+import { CONFIRM_WINDOW_MS, useConfirmDone } from "../confirmDone";
+import { isInProgress } from "../work";
+import { WorkBadge, WorkButton } from "./WorkBadge";
 
 // Distance de glissement qui déclenche l'action
 const SWIPE_THRESHOLD = 96;
@@ -33,6 +38,8 @@ interface Props {
   category: CategoryInfo;
   // Cercle à cocher et glissement vers la droite ; anchor situe la carte pour la célébration
   onToggleDone: (id: string, anchor?: View | null) => void;
+  // Terminer après confirmation (cercle) : sans effet si la tâche est déjà terminée
+  onComplete: (id: string, anchor?: View | null) => void;
   onDelete: (id: string) => void; // glissement vers la gauche
   onPress: (id: string) => void; // ouvre la modification
   onOpenMenu: (id: string) => void;
@@ -50,6 +57,7 @@ export default React.memo(function TaskCard({
   task,
   category,
   onToggleDone,
+  onComplete,
   onDelete,
   onPress,
   onOpenMenu,
@@ -68,6 +76,22 @@ export default React.memo(function TaskCard({
   const { getSettings } = useTaskActions();
 
   const toggle = () => onToggleDone(task.id, wrapperRef.current);
+  // Cercle : terminer demande confirmation selon le réglage « Terminer une tâche » ; rouvrir
+  // une tâche terminée reste direct
+  const confirm = useConfirmDone(() => getSettings().confirmDone);
+  const onCircle = () => {
+    if (task.isDone) return toggle();
+    // Confirmé plus tard (fenêtre, second appui) : la tâche a pu être terminée entre-temps,
+    // terminer ne doit jamais la rouvrir
+    confirm.request(task.title, () => onComplete(task.id, wrapperRef.current));
+  };
+  // Double appui : le cercle se remplit pendant les 3 s laissées pour confirmer
+  const fill = useSharedValue(0);
+  useEffect(() => {
+    fill.value = confirm.armed ? withTiming(1, { duration: CONFIRM_WINDOW_MS, easing: Easing.linear }) : 0;
+  }, [confirm.armed]);
+  const fillStyle = useAnimatedStyle(() => ({ transform: [{ scale: fill.value }] }));
+  const armed = confirm.armed && !task.isDone;
   const complete = () => {
     // Une tâche terminée avec célébration a déjà son retour haptique
     if (task.isDone || !getSettings().celebrations) {
@@ -159,8 +183,10 @@ export default React.memo(function TaskCard({
               accessibilityRole="checkbox"
               accessibilityState={{ checked: task.isDone }}
               accessibilityLabel={checkLabel}
-              onPress={toggle}
+              accessibilityHint={armed ? t.confirmDone.again : undefined}
+              onPress={onCircle}
               style={styles.checkArea}
+              testID={`task-check-${task.id}`}
             >
               <View
                 style={[
@@ -169,6 +195,12 @@ export default React.memo(function TaskCard({
                   task.isDone && { backgroundColor: category.color },
                 ]}
               >
+                {armed && (
+                  <Animated.View
+                    style={[styles.circleFill, { backgroundColor: category.color }, fillStyle]}
+                    testID={`task-check-armed-${task.id}`}
+                  />
+                )}
                 {task.isDone && (
                   <Ionicons name="checkmark" size={16} color={category.onColor} />
                 )}
@@ -185,8 +217,14 @@ export default React.memo(function TaskCard({
                   {task.title}
                 </Text>
               </View>
+              {armed && (
+                <Text style={[styles.again, { color: category.textColor }]} accessibilityLiveRegion="polite">
+                  {t.confirmDone.again}
+                </Text>
+              )}
               {!task.isDone && (
                 <>
+                  {isInProgress(task) && <WorkBadge task={task} category={category} now={now} />}
                   <TaskChips task={task} category={category} settings={settings} now={now} />
                   <StepSummary
                     task={task}
@@ -206,6 +244,7 @@ export default React.memo(function TaskCard({
               )}
             </View>
 
+            {!task.isDone && <WorkButton task={task} category={category} compact />}
             <IconButton
               icon="ellipsis-horizontal"
               label={t.card.options(task.title)}
@@ -277,6 +316,17 @@ const styles = themedStyles(() =>
       borderWidth: 2,
       alignItems: "center",
       justifyContent: "center",
+    },
+    circleFill: {
+      position: "absolute",
+      width: 20,
+      height: 20,
+      borderRadius: 10,
+    },
+    again: {
+      fontFamily: fonts.bold,
+      fontSize: 12,
+      marginTop: 2,
     },
     body: {
       flex: 1,

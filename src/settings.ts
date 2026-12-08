@@ -7,6 +7,11 @@ import { APPEARANCES, AppearancePreference } from "./theme";
 export const SETTINGS_KEY = "SETTINGS";
 export const SETTINGS_SCHEMA_VERSION = 1;
 
+// Confirmation avant de terminer une tâche (1.7) : double appui sur le cercle (par défaut),
+// fenêtre « Terminer … ? », ou appui simple (comme avant)
+export const CONFIRM_DONE_MODES = ["double", "dialog", "single"] as const;
+export type ConfirmDoneMode = (typeof CONFIRM_DONE_MODES)[number];
+
 export interface Settings {
   planReminderOffset: number; // rappel des tâches « Planifier » (INU), en minutes avant l'échéance
   doNagInterval: number; // relance des tâches « Faire » (UI) non cochées, en minutes
@@ -25,6 +30,7 @@ export interface Settings {
   autoEscalate: boolean; // tâches « Planifier » en retard basculées dans « Faire »
   language: LanguagePreference; // « auto » : langue du téléphone (1.4)
   appearance: AppearancePreference; // thème : « auto » suit le téléphone (1.6), propre au téléphone
+  confirmDone: ConfirmDoneMode; // « Terminer une tâche » (1.7), propre au téléphone
   // Demande d'avis (1.2.1), absents des réglages plus anciens
   firstUseAt?: number; // première utilisation, enregistrée à la première occasion de demander
   reviewAskedAt?: number; // dernière demande d'avis
@@ -56,6 +62,7 @@ export const DEFAULT_SETTINGS: Settings = {
   autoEscalate: true,
   language: "auto",
   appearance: "auto",
+  confirmDone: "double",
 };
 
 // Réglages qui changent les notifications programmées (pas les animations ni l'archivage)
@@ -157,6 +164,10 @@ export function parseSettings(json: string | null): Settings {
     appearance: APPEARANCES.includes(s.appearance as AppearancePreference)
       ? (s.appearance as AppearancePreference)
       : DEFAULT_SETTINGS.appearance,
+    // Absent avant la 1.7 : double appui, pour qui met à jour comme pour une nouvelle installation
+    confirmDone: CONFIRM_DONE_MODES.includes(s.confirmDone as ConfirmDoneMode)
+      ? (s.confirmDone as ConfirmDoneMode)
+      : DEFAULT_SETTINGS.confirmDone,
     // Absents avant la 1.2.1, ou invalides : non renseignés
     ...(isPositiveNumber(s.firstUseAt) ? { firstUseAt: s.firstUseAt } : {}),
     ...(isPositiveNumber(s.reviewAskedAt) ? { reviewAskedAt: s.reviewAskedAt } : {}),

@@ -1,5 +1,5 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import React, { ReactNode, useRef, useState } from "react";
+import React, { ReactNode, useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { DateSuggestion } from "../smartInput";
 import { CATEGORY_BY_KEY, categoryFromFlags } from "../constants/categories";
@@ -160,6 +160,15 @@ export default function TaskForm({
 
   const [steps, setSteps] = useState<TaskStep[]>(task ? stepsOf(task) : []);
   const [progress, setProgress] = useState<number | null>(task?.progress ?? null);
+  // Avancement enregistré ailleurs pendant que la fiche est ouverte (« J'arrête ici ») : repris
+  // ici, pour qu'« Enregistrer » ne remette pas l'ancienne valeur
+  const storedProgress = task?.progress ?? null;
+  const lastStoredProgress = useRef(storedProgress);
+  useEffect(() => {
+    if (storedProgress === lastStoredProgress.current) return;
+    lastStoredProgress.current = storedProgress;
+    setProgress(storedProgress);
+  }, [storedProgress]);
   // Étapes avec un titre : l'avancement est calculé d'après elles
   const namedSteps = steps.filter((s) => s.title.trim() !== "");
   // Étapes à l'ouverture : une coche ou un jour changés ailleurs entre-temps ne sont pas écrasés

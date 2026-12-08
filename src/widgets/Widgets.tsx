@@ -6,6 +6,7 @@ import { CATEGORY_BY_KEY } from "../constants/categories";
 import { formatDay } from "../format";
 import { t } from "../i18n";
 import { Category } from "../types";
+import type { WidgetCheck } from "./complete";
 import { QuadrantSummary, TodayItem } from "./data";
 import { calendarLink, COMPLETE_ACTION, matrixLink, newTaskLink, quadrantLink, taskLink } from "./links";
 import { WidgetPalette } from "./palette";
@@ -20,6 +21,9 @@ const uri = (u: string) => ({ clickAction: "OPEN_URI", clickActionData: { uri: u
 
 const svgCircle = (color: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${color}" stroke-width="2.2"/></svg>`;
+// Rond plein : ligne « à confirmer » (double appui)
+const svgFilled = (color: string) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="${color}" stroke="${color}" stroke-width="2.2"/></svg>`;
 const svgPlus = (color: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="${color}" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 const svgMic = (color: string) =>
@@ -61,6 +65,7 @@ function TaskRow({
   category,
   palette,
   checkable,
+  armed = null,
 }: {
   id: string;
   title: string;
@@ -69,8 +74,11 @@ function TaskRow({
   category: Category;
   palette: WidgetPalette;
   checkable: boolean;
+  armed?: WidgetCheck | null;
 }) {
   const color = palette.quadrant[category].color;
+  // Premier appui du double appui sur cette ligne : rond plein et « Encore une fois pour terminer »
+  const isArmed = checkable && armed !== null && armed.taskId === id && armed.stepId === (stepId ?? null);
   return (
     <FlexWidget style={{ flexDirection: "row", alignItems: "center", height: ROW, width: "match_parent" }}>
       {checkable && (
@@ -78,16 +86,25 @@ function TaskRow({
           style={{ width: ROW, height: ROW, alignItems: "center", justifyContent: "center" }}
           clickAction={COMPLETE_ACTION}
           clickActionData={{ taskId: id, stepId: stepId ?? null }}
-          accessibilityLabel={t.widgets.check(title)}
+          accessibilityLabel={isArmed ? t.confirmDone.again : t.widgets.check(title)}
         >
-          <SvgWidget svg={svgCircle(color)} style={{ width: 16, height: 16 }} />
+          <SvgWidget svg={isArmed ? svgFilled(color) : svgCircle(color)} style={{ width: 16, height: 16 }} />
         </FlexWidget>
       )}
       <FlexWidget style={{ flex: 1, flexDirection: "row", alignItems: "center", height: ROW }} {...uri(taskLink(id))}>
-        {prefix ? (
+        {prefix && !isArmed ? (
           <TextWidget text={`${prefix}  `} style={{ fontSize: 12, fontWeight: "700", color: palette.quadrant[category].textColor }} />
         ) : null}
-        <TextWidget text={title} maxLines={1} truncate="END" style={{ fontSize: 13, color: palette.text }} />
+        <TextWidget
+          text={isArmed ? t.confirmDone.again : title}
+          maxLines={1}
+          truncate="END"
+          style={
+            isArmed
+              ? { fontSize: 13, fontWeight: "700", color: palette.quadrant[category].textColor }
+              : { fontSize: 13, color: palette.text }
+          }
+        />
       </FlexWidget>
     </FlexWidget>
   );
@@ -108,7 +125,17 @@ const frame = (palette: WidgetPalette) =>
   }) as const;
 
 // « Faire » (2×2) : nombre de tâches, les premières, « + » et micro
-export function DoWidget({ data, palette, height }: { data: QuadrantSummary; palette: WidgetPalette; height: number }) {
+export function DoWidget({
+  data,
+  palette,
+  height,
+  armed = null,
+}: {
+  data: QuadrantSummary;
+  palette: WidgetPalette;
+  height: number;
+  armed?: WidgetCheck | null;
+}) {
   const q = palette.quadrant.UI;
   const rows = rowsFor(height, HEADER + 24, 3);
   return (
@@ -124,7 +151,7 @@ export function DoWidget({ data, palette, height }: { data: QuadrantSummary; pal
         <Empty text={t.widgets.nothingToDo} palette={palette} />
       ) : (
         data.tasks.slice(0, rows).map((task) => (
-          <TaskRow key={task.id} id={task.id} title={task.title} category="UI" palette={palette} checkable />
+          <TaskRow key={task.id} id={task.id} title={task.title} category="UI" palette={palette} checkable armed={armed} />
         ))
       )}
     </FlexWidget>
@@ -137,11 +164,13 @@ export function TodayWidget({
   palette,
   height,
   now,
+  armed = null,
 }: {
   items: TodayItem[];
   palette: WidgetPalette;
   height: number;
   now: number;
+  armed?: WidgetCheck | null;
 }) {
   const rows = rowsFor(height, HEADER + 24, 8);
   const shown = items.slice(0, rows);
@@ -162,6 +191,7 @@ export function TodayWidget({
             category={item.category}
             palette={palette}
             checkable
+            armed={armed}
           />
         ))
       )}

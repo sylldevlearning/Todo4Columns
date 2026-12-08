@@ -1,4 +1,5 @@
-• Novità: sincronizza le attività tra più telefoni con Google Drive (facoltativo)
-• Widget nella schermata Home: «Fai», «Oggi» e «Matrice»; spunta un'attività senza aprire l'app
-• Tema chiaro: Impostazioni › Aspetto (automatico, chiaro o scuro)
-• Icona della nuvola nella matrice: stato della sincronizzazione
+• Novità: «Inizia» mette un'attività in corso; «Mi fermo qui» segna a che punto sei (quello che hai fatto o che ti resta)
+• Tempo impiegato su ogni attività, contato anche ad app chiusa
+• Niente più attività completate per sbaglio: doppio tocco sul cerchio (Impostazioni › Completare un'attività: finestra di conferma o tocco singolo)
+• «Annulla» resta 8 secondi
+• Aggiorna DoFirst su tutti i tuoi telefoni per continuare la sincronizzazione

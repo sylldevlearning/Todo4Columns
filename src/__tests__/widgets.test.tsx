@@ -251,8 +251,9 @@ describe("coche depuis un widget, app fermée", () => {
     expect(getTombstones()).toEqual([]);
   });
 
-  it("gestionnaire : coche, puis le widget et les autres sont redessinés sans la tâche", async () => {
+  it("gestionnaire (appui simple) : coche, puis le widget et les autres sont redessinés sans la tâche", async () => {
     await store([makeTask({ id: "t", title: "À cocher", category: "UI" }), makeTask({ id: "u", title: "Reste", category: "UI" })]);
+    await saveSettings({ ...DEFAULT_SETTINGS, confirmDone: "single" });
     const draw = jest.fn();
     await widgetTaskHandler({
       widgetInfo: { widgetName: "DoFirstDo", widgetId: 1, width: 110, height: 200, screenInfo: {} as never },

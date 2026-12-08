@@ -1,4 +1,5 @@
-• Baru: sinkronkan tugas di antara beberapa ponsel dengan Google Drive (opsional)
-• Widget layar utama: "Kerjakan", "Hari ini", dan "Matriks"; centang tugas tanpa membuka app
-• Tema terang: Setelan › Tampilan (otomatis, terang, atau gelap)
-• Ikon awan di matriks: status sinkronisasi
+• Baru: "Mulai" menandai tugas sedang dikerjakan; "Berhenti di sini" mencatat sejauh mana kamu (yang sudah selesai atau yang tersisa)
+• Waktu yang dipakai untuk tiap tugas, dihitung meski aplikasi ditutup
+• Tak ada lagi tugas selesai tanpa sengaja: ketuk dua kali lingkarannya (Pengaturan › Menyelesaikan tugas: jendela konfirmasi atau ketuk sekali)
+• "Urungkan" tampil 8 detik
+• Perbarui DoFirst di semua ponselmu agar sinkronisasi tetap berjalan

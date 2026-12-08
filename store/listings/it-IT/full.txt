@@ -19,6 +19,7 @@ LA TUA GIORNATA A COLPO D'OCCHIO
 AVANZA PASSO DOPO PASSO
 • Dividi un'attività in passaggi da spuntare, con la % di avanzamento
 • Senza passaggi, regola tu l'avanzamento da 0 a 100%
+• «Inizia» un'attività per contare il tempo impiegato; quando ti fermi, segna a che punto sei, e conferma prima di completare per non spuntare nulla per sbaglio
 • Distribuisci un progetto in sessioni nei giorni che scegli: giorni consecutivi, lunedì-mercoledì-venerdì o date precise
 • Tieni premuta un'attività per spuntarne i passaggi con un gesto
 

@@ -1,4 +1,5 @@
-• Nuevo: sincroniza tus tareas entre varios teléfonos con Google Drive (opcional)
-• Widgets en la pantalla de inicio: «Hacer», «Hoy» y «Matriz»; marca una tarea sin abrir la app
-• Tema claro: Ajustes › Apariencia (automático, claro u oscuro)
-• Ícono de nube en la matriz: estado de la sincronización
+• Nuevo: «Empezar» pone una tarea en curso; «Lo dejo aquí» anota cómo vas (lo que hiciste o lo que te queda)
+• Tiempo dedicado a cada tarea, contado incluso con la app cerrada
+• Ninguna tarea terminada por accidente: doble toque en el círculo (Ajustes › Terminar una tarea: ventana de confirmación o toque simple)
+• «Deshacer» se queda 8 segundos
+• Actualiza DoFirst en todos tus teléfonos para seguir sincronizando

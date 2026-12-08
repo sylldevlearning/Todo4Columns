@@ -61,6 +61,8 @@ describe("rendus de l'écran du quadrant", () => {
     await screen.findByText("Relire");
 
     chipRenders.length = 0;
+    // Double appui (réglage par défaut) : deux appuis sur le cercle
+    await fireEvent.press(screen.getByLabelText("Marquer « Appeler » comme terminée"));
     await fireEvent.press(screen.getByLabelText("Marquer « Appeler » comme terminée"));
 
     expect(screen.getByText("Tâche terminée")).toBeOnTheScreen();

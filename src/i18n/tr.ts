@@ -231,6 +231,11 @@ export const tr: Translations = {
     appearanceAuto: "Otomatik",
     appearanceLight: "Açık",
     appearanceDark: "Koyu",
+    confirmDone: "Görevi tamamlama",
+    confirmDoneHint: "Sağa kaydırmak her zaman doğrudan tamamlar.",
+    confirmDouble: "Çift dokunma",
+    confirmDialog: "Onay penceresi",
+    confirmSingle: "Tek dokunma",
     languageAuto: "Otomatik (telefonun dili)",
   },
 
@@ -383,6 +388,16 @@ export const tr: Translations = {
         title: "Dil",
         body: "“Otomatik” telefonunun dilini izler; DoFirst o dile çevrilmemişse İngilizce olur. Bir dil seçersen hep o dil kullanılır: bildirimler dahil her şey anında değişir. Görevlerinin adları çevrilmez.",
         example: "İsveççe ayarlı bir telefonda uygulama İngilizce görünür; Türkçe kalması için “Türkçe”yi seç.",
+      },
+      work: {
+        title: "Bir göreve başlamak",
+        body: "“Başla” görevi devam ediyor olarak işaretler: kartında ve matriste bir rozet görünür, harcanan süre uygulama kapalıyken bile sayılır. Aynı anda yalnızca bir görev devam eder. “Burada bırakıyorum” ne kadar ilerlediğini, yaptığın ya da kalan kısım olarak, %10'luk adımlarla sorar ya da görevi tamamlamana izin verir.",
+        example: "“Raporu yaz”a başla, sonra “%30 kaldı” ile bırak: kart %70 gösterir, görev sayfası da harcanan süreyi.",
+      },
+      confirmDone: {
+        title: "Görevi tamamlama",
+        body: "Bir görevi yanlışlıkla tamamlamaman için: “Çift dokunma” (varsayılan) ile daireye dokun, dolar; 3 saniye içinde yeniden dokun. “Onay penceresi” “Evet” ya da “Hayır” diye sorar, “Tek dokunma” hemen tamamlar. Sağa kaydırmak her zaman doğrudan tamamlar.",
+        example: "yanlışlıkla tamamlanan bir görev, kutusunun altındaki “Bitenler”den yeniden açılabilir.",
       },
       appearance: {
         title: "Görünüm",
@@ -668,6 +683,38 @@ export const tr: Translations = {
     stepUnchecked: "Adımın işareti kaldırıldı",
   },
 
+  // Travail sur une tâche : Commencer, J'arrête ici, temps passé (1.7)
+  work: {
+    start: "Başla",
+    stop: "Burada bırakıyorum",
+    startLabel: (title: string) => `“${title}” başlat`,
+    stopLabel: (title: string) => `“${title}” burada bırak`,
+    inProgress: "Devam ediyor",
+    timeSpent: (duration: string) => `Harcanan süre: ${duration}`,
+    duration: (hours: number, minutes: number) =>
+      hours > 0 ? `${hours} sa ${minutes} dk` : `${minutes} dk`,
+    sheetTitle: "Ne kadar ilerledin?",
+    done: "Yaptığım…",
+    left: "Kalan…",
+    save: "Kaydet",
+    finished: "Bitti",
+    stepsHint: "Adımlar varsa ilerleme işaretli adımlara göre hesaplanır.",
+    switching: (title: string) => `“${title}” başlamadan önce devam eden görevin ne durumda olduğunu söyle.`,
+    stillTitle: "Hâlâ üzerinde mi çalışıyorsun?",
+    stillBody: (title: string, duration: string) => `“${title}” ${duration} süredir devam ediyor.`,
+    stillYes: "Evet, devam",
+    stillNo: "Bıraktım",
+    section: "Çalışma",
+  },
+
+  // Confirmation avant de terminer une tâche (1.7)
+  confirmDone: {
+    title: (title: string) => `“${title}” tamamlansın mı?`,
+    yes: "Evet",
+    no: "Hayır",
+    again: "Tamamlamak için bir kez daha",
+  },
+
   splitModes: {
     label: "Dağıtım",
     consecutive: "Art arda günler",
@@ -815,10 +862,11 @@ export const tr: Translations = {
     gestures: {
       openQuadrant: "Görevlerini görmek için matristeki bir kutuya dokun.",
       add: "Görev oluşturmak için + düğmesine dokun. Bir kutunun içinden açarsan anahtarlar o kutuya göre ayarlı gelir.",
-      check: "İşaretlemek ya da yeniden açmak için görevin dairesine dokun.",
+      check: "Bir görevi tamamlamak için dairesine dokun: varsayılan olarak iki kez dokun (“Tamamlamak için bir kez daha”). Ayarlar › Görevi tamamlama, onay penceresi ya da tek dokunma da sunar. Tamamlanmış bir görevin dairesine dokunmak onu yeniden açar.",
+      start: "“Başla” (kartta, uzun basma panelinde ya da görev sayfasında) görevi devam ediyor yapar ve harcanan süreyi sayar. “Burada bırakıyorum” ne kadar ilerlediğini sorar.",
       swipeRight: "Bir görevi tamamlamak için sağa kaydır.",
       swipeLeft: "Bir görevi silmek için sola kaydır.",
-      undo: "Bir işlemden sonra “Geri al” 5 saniye görünür kalır, böylece vazgeçebilirsin.",
+      undo: "Bir işlemden sonra “Geri al” 8 saniye görünür kalır, böylece vazgeçebilirsin (ekran okuyucuyla 60 saniye).",
       edit: "Düzenlemek için göreve dokun.",
       menu: "Başka bir kutuya taşımak ya da zamanlayıcı başlatmak için görevdeki “…” simgesine dokun.",
       waiting: "Hatırlatmadan sonra hâlâ bekleyen bir “Yap” görevi “1 sa ertele” ve “Taşı…” seçeneklerini sunar.",
@@ -826,7 +874,7 @@ export const tr: Translations = {
       late: "Son tarihi geçen bir “Planla” görevi “Gecikti” etiketiyle kendiliğinden “Yap” kutusuna geçer. “Geri al” onu “Planla” kutusuna geri koyar. Bunu Ayarlar'dan kapatabilirsin.",
       pastDue: "Bu kapalıyken, son tarihi geçen bir “Planla” görevi “Yap kutusuna taşı” seçeneğini sunar.",
       recurrence: "“Planla” kutusunda “Tekrarla”, bu görevi tamamlar tamamlamaz sonrakini oluşturur. “Geri al” onu kaldırır; “Tekrarı durdur” görev sayfasındadır.",
-      done: "Tamamlanan görevler her kutunun altındaki “Bitenler” bölümüne gider. “Bitenleri temizle” onları siler.",
+      done: "Tamamlanan görev silinmez: kutusunun altındaki “Bitenler”e taşınır ve oradan yeniden açabilirsin. “Bitenleri temizle” onları siler.",
       notification: "Bir bildirimde “Bitti” görevi tamamlar, “1 sa ertele” hatırlatmayı bir saat ileri alır, “Aç” da görevin kutusunu gösterir. Her düğme uygulamayı açar.",
       balance: "Son 5 haftanın dengesini açmak için “Haftan” kartına dokun.",
       review: "Haftalık değerlendirmeyi istediğin zaman yapmak için matristeki takvim simgesine dokun.",
@@ -835,7 +883,7 @@ export const tr: Translations = {
       nudge: "Devredilen bir görevin hatırlatmasında ya da değerlendirmenin 3. adımında, “Takip et” gönderilecek kısa bir mesaj hazırlar.",
       backup: "Ayarlar › Yedek: “Verilerimi dışa aktar” istediğin yerde saklayabileceğin bir dosya oluşturur; “Yedeği içe aktar” onu bu telefona geri yükler.",
       drive: "Matristeki bulut simgesi: Google Drive eşitleme durumu ve son eşitlemenin saati. Bağlanmak ya da şimdi eşitlemek için dokun. Ayarlar › Google Drive: son 5 günün kopyaları ve oturumu kapatma.",
-      widget: "Widget'lar: Ana ekranda boş bir yere basılı tut › Widget'lar › DoFirst, sonra \"Yap\", \"Bugün\" ya da \"Matris\"i seç. Uygulamayı açmadan işaretlemek için bir görevin dairesine dokun.",
+      widget: "Widget'lar: ana ekranda boş bir yere uzun bas › Widget'lar › DoFirst, sonra “Yap”, “Bugün” ya da “Matris”i seç. Bir görevi uygulamayı açmadan işaretlemek için dairesine iki kez dokun (tek dokunmayı seçtiysen bir kez).",
       calendar: "Görevlerini ay ay görmek için matristeki numaralı takvim simgesine dokun; zaman çizelgesi için bir güne dokun.",
       voice: "Bir görevi sesle yazmak için +'nın yanındaki mikrofona dokun (ya da +'ya uzun bas); formda başlıktaki mikrofon da aynısını yapar.",
       longPress: "Adımlarını işaretlemek ya da ilerlemesini ayarlamak için bir göreve uzun bas.",

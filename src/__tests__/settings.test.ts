@@ -29,6 +29,7 @@ describe("settings", () => {
       autoEscalate: true,
       language: "auto",
       appearance: "auto",
+      confirmDone: "double",
     });
     expect(parseSettings(null)).toEqual(DEFAULT_SETTINGS);
   });

@@ -28,6 +28,7 @@ import { DEFAULT_SYNC_STATE, peekRemote, storageStateStore, SyncFileError } from
 import { getLogRemovals, getTombstones } from "../sync/localChanges";
 import { driveRemote, RemoteCopy } from "../sync/remote";
 import { ParsedSyncFile, parseSyncFile } from "../sync/syncFile";
+import { closeSessionsAt } from "../work";
 
 // État de la connexion Google Drive (compte, synchronisation automatique)
 export function useDriveState() {
@@ -206,7 +207,10 @@ export function useDriveSync() {
               return;
             }
             await savePreImportCopy(Date.now(), "sync").catch(() => {});
-            if (await syncWith({ mode: "keepLocal", restore: parsed.file.data })) {
+            // Séance en cours dans la copie : close à la date de la copie
+            const { data, writtenAt } = parsed.file;
+            const restore = { ...data, tasks: closeSessionsAt(data.tasks, writtenAt) };
+            if (await syncWith({ mode: "keepLocal", restore })) {
               setCopies(null);
               showAlert(t.drive.copyDoneTitle, t.drive.copyDoneBody);
             }

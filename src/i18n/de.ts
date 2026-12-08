@@ -232,6 +232,11 @@ export const de: Translations = {
     appearanceAuto: "Automatisch",
     appearanceLight: "Hell",
     appearanceDark: "Dunkel",
+    confirmDone: "Aufgabe erledigen",
+    confirmDoneHint: "Nach rechts wischen erledigt immer sofort.",
+    confirmDouble: "Doppeltippen",
+    confirmDialog: "Bestätigungsfenster",
+    confirmSingle: "Einfaches Tippen",
     languageAuto: "Automatisch (Handysprache)",
   },
 
@@ -384,6 +389,16 @@ export const de: Translations = {
         title: "Sprache",
         body: "„Automatisch“ folgt der Sprache deines Handys, oder Englisch, wenn DoFirst nicht in diese Sprache übersetzt ist. Wähl eine Sprache, um sie immer zu nutzen: Alles wechselt sofort, auch die Mitteilungen. Die Titel deiner Aufgaben werden nicht übersetzt.",
         example: "auf einem Handy auf Schwedisch erscheint die App auf Englisch; wähl „Deutsch“, um sie auf Deutsch zu behalten.",
+      },
+      work: {
+        title: "Aufgabe beginnen",
+        body: "„Beginnen“ setzt die Aufgabe auf „In Arbeit“: Ein Abzeichen zeigt es auf ihrer Karte und in der Matrix, und die aufgewendete Zeit wird gezählt, auch bei geschlossener App. Es ist immer nur eine Aufgabe in Arbeit. „Ich höre hier auf“ fragt, wie weit du bist, nach dem Erledigten oder dem Rest, in 10-%-Schritten, oder lässt dich die Aufgabe erledigen.",
+        example: "beginne „Bericht schreiben“ und hör mit „Mir bleiben 30 %“ auf: Die Karte zeigt 70 %, die Aufgabenseite die aufgewendete Zeit.",
+      },
+      confirmDone: {
+        title: "Aufgabe erledigen",
+        body: "Damit du keine Aufgabe versehentlich erledigst: Bei „Doppeltippen“ (Standard) tippst du auf den Kreis, er füllt sich, und tippst innerhalb von 3 Sekunden noch einmal. „Bestätigungsfenster“ fragt „Ja“ oder „Nein“, „Einfaches Tippen“ erledigt sofort. Nach rechts wischen erledigt immer sofort.",
+        example: "eine versehentlich erledigte Aufgabe lässt sich unter „Erledigt“ unten in ihrem Feld wieder öffnen.",
       },
       appearance: {
         title: "Darstellung",
@@ -669,6 +684,38 @@ export const de: Translations = {
     stepUnchecked: "Schritt nicht mehr abgehakt",
   },
 
+  // Travail sur une tâche : Commencer, J'arrête ici, temps passé (1.7)
+  work: {
+    start: "Beginnen",
+    stop: "Ich höre hier auf",
+    startLabel: (title: string) => `„${title}“ beginnen`,
+    stopLabel: (title: string) => `„${title}“ hier beenden`,
+    inProgress: "In Arbeit",
+    timeSpent: (duration: string) => `Aufgewendete Zeit: ${duration}`,
+    duration: (hours: number, minutes: number) =>
+      hours > 0 ? `${hours} Std. ${minutes} Min.` : `${minutes} Min.`,
+    sheetTitle: "Wie weit bist du?",
+    done: "Erledigt habe ich…",
+    left: "Mir bleiben…",
+    save: "Speichern",
+    finished: "Fertig",
+    stepsHint: "Mit Schritten folgt der Fortschritt den abgehakten Schritten.",
+    switching: (title: string) => `Bevor du „${title}“ beginnst, sag, wie weit die Aufgabe in Arbeit ist.`,
+    stillTitle: "Arbeitest du noch daran?",
+    stillBody: (title: string, duration: string) => `„${title}“ ist seit ${duration} in Arbeit.`,
+    stillYes: "Ja, ich mache weiter",
+    stillNo: "Ich habe aufgehört",
+    section: "Arbeit",
+  },
+
+  // Confirmation avant de terminer une tâche (1.7)
+  confirmDone: {
+    title: (title: string) => `„${title}“ erledigen?`,
+    yes: "Ja",
+    no: "Nein",
+    again: "Noch einmal zum Erledigen",
+  },
+
   splitModes: {
     label: "Verteilung",
     consecutive: "Aufeinanderfolgende Tage",
@@ -816,10 +863,11 @@ export const de: Translations = {
     gestures: {
       openQuadrant: "Tipp auf ein Feld der Matrix, um seine Aufgaben zu sehen.",
       add: "Tipp auf +, um eine Aufgabe anzulegen. Aus einem Feld heraus sind die Schalter schon passend gesetzt.",
-      check: "Tipp auf den Kreis einer Aufgabe, um sie abzuhaken oder wieder zu öffnen.",
+      check: "Tipp auf den Kreis einer Aufgabe, um sie zu erledigen: standardmäßig zweimal („Noch einmal zum Erledigen“). Einstellungen › Aufgabe erledigen bietet auch ein Bestätigungsfenster oder einfaches Tippen. Ein Tipp auf den Kreis einer erledigten Aufgabe öffnet sie wieder.",
+      start: "„Beginnen“ (auf der Karte, im Panel bei langem Drücken oder auf der Aufgabenseite) setzt eine Aufgabe auf „In Arbeit“ und zählt die Zeit. „Ich höre hier auf“ fragt, wie weit du bist.",
       swipeRight: "Wisch eine Aufgabe nach rechts, um sie zu erledigen.",
       swipeLeft: "Wisch eine Aufgabe nach links, um sie zu löschen.",
-      undo: "Nach einer Aktion bleibt „Rückgängig“ 5 Sekunden lang sichtbar, damit du sie zurücknehmen kannst.",
+      undo: "Nach einer Aktion bleibt „Rückgängig“ 8 Sekunden lang sichtbar, damit du sie zurücknehmen kannst (mit einem Screenreader 60 Sekunden).",
       edit: "Tipp auf eine Aufgabe, um sie zu bearbeiten.",
       menu: "Tipp bei einer Aufgabe auf „…“, um sie in ein anderes Feld zu verschieben oder einen Timer zu starten.",
       waiting: "Eine „Erledigen“-Aufgabe, die nach ihrer Erinnerung noch wartet, bietet „1 Std. später“ und „Verschieben…“ an.",
@@ -827,7 +875,7 @@ export const de: Translations = {
       late: "Ist eine „Planen“-Aufgabe überfällig, kommt sie von selbst nach „Erledigen“, mit dem Hinweis „Überfällig“. „Rückgängig“ legt sie zurück nach „Planen“. Das lässt sich in den Einstellungen ausschalten.",
       pastDue: "Ist das ausgeschaltet, bietet eine überfällige „Planen“-Aufgabe „Nach Erledigen“ an.",
       recurrence: "In „Planen“ legt „Wiederholen“ die nächste Aufgabe an, sobald du diese erledigst. „Rückgängig“ entfernt sie; „Nicht mehr wiederholen“ findest du in der Aufgabe.",
-      done: "Erledigte Aufgaben landen unter „Erledigt“, unten in jedem Feld. „Erledigte löschen“ entfernt sie.",
+      done: "Eine erledigte Aufgabe wird nicht gelöscht: Sie landet unter „Erledigt“, unten in ihrem Feld, wo du sie wieder öffnen kannst. „Erledigte löschen“ entfernt sie.",
       notification: "In einer Mitteilung erledigt „Erledigt“ die Aufgabe, „1 Std. später“ verschiebt die Erinnerung um eine Stunde und „Öffnen“ zeigt ihr Feld. Jeder Button öffnet die App.",
       balance: "Tipp auf die Karte „Deine Woche“, um die Balance der letzten 5 Wochen zu öffnen.",
       review: "Tipp auf das Kalender-Symbol der Matrix, um jederzeit den Wochenrückblick zu machen.",
@@ -836,7 +884,7 @@ export const de: Translations = {
       nudge: "In der Erinnerung einer abgegebenen Aufgabe oder in Schritt 3 des Rückblicks bereitet „Nachhaken“ eine kurze Nachricht zum Senden vor.",
       backup: "Einstellungen › Sicherung: „Meine Daten exportieren“ erstellt eine Datei, die du aufbewahren kannst, wo du willst; „Sicherung importieren“ spielt sie auf dieses Handy zurück.",
       drive: "Wolkensymbol der Matrix: Stand der Synchronisierung mit Google Drive, mit der Uhrzeit der letzten. Tippe darauf, um dich anzumelden oder jetzt zu synchronisieren. Einstellungen › Google Drive: Kopien der letzten 5 Tage und Abmelden.",
-      widget: "Widgets: Halte eine freie Stelle auf dem Startbildschirm gedrückt › Widgets › DoFirst und wähle „Erledigen“, „Heute“ oder „Matrix“. Tippe auf den Kreis einer Aufgabe, um sie abzuhaken, ohne die App zu öffnen.",
+      widget: "Widgets: Halte eine freie Stelle auf dem Startbildschirm gedrückt › Widgets › DoFirst und wähle „Erledigen“, „Heute“ oder „Matrix“. Tippe zweimal auf den Kreis einer Aufgabe, um sie abzuhaken, ohne die App zu öffnen (einmal bei einfachem Tippen).",
       calendar: "Tippe auf das Kalendersymbol mit Zahlen in der Matrix, um deine Aufgaben Monat für Monat zu sehen; tippe auf einen Tag für seine Zeitleiste.",
       voice: "Tippe auf das Mikrofon neben + (oder halte + gedrückt), um eine Aufgabe zu diktieren; im Formular macht das Mikrofon im Titel dasselbe.",
       longPress: "Halte eine Aufgabe gedrückt, um ihre Schritte abzuhaken oder den Fortschritt einzustellen.",

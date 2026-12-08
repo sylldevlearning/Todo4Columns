@@ -24,6 +24,7 @@ import {
 import { waitForFirstSync } from "../sync/firstSync";
 import { EMPTY_SYNC_DATA, mergeData, modifiedAtOf, SyncData, taskContent } from "../sync/merge";
 import { Category, ReminderFields, Task, TaskStep } from "../types";
+import { closeOtherSessions, pauseIn, startIn } from "../work";
 import { newId } from "./newId";
 import { useCompletionLog } from "./useCompletionLog";
 import { useEscalation } from "./useEscalation";
@@ -69,11 +70,12 @@ export function useTasks(
   // Toute modification de la liste passe par ici : date de modification et pierres tombales
   // tenues à jour pour la synchronisation (src/sync/localChanges.ts). Le chargement et les
   // données reçues d'une synchronisation passent directement par setTasksState.
-  const setTasks: Dispatch<SetStateAction<Task[]>> = useCallback(
-    (action) =>
-      setTasksState((prev) => stampChanges(prev, typeof action === "function" ? action(prev) : action, Date.now())),
-    []
-  );
+  // La date est celle de l'action (pas celle du rendu qui l'applique) : un bandeau « Annuler »
+  // compare la date de modification de la tâche au moment de l'action (app/quadrant)
+  const setTasks: Dispatch<SetStateAction<Task[]>> = useCallback((action) => {
+    const now = Date.now();
+    setTasksState((prev) => stampChanges(prev, typeof action === "function" ? action(prev) : action, now));
+  }, []);
   // Empêche la sauvegarde tant que les tâches n'ont pas été chargées.
   // Si la lecture échoue, il reste à false : on ne risque pas d'écraser les données existantes.
   const [isLoaded, setIsLoaded] = useState(false);
@@ -298,7 +300,10 @@ export function useTasks(
       : marks.deleted.filter((t) => (received.get(t.id) ?? -Infinity) <= t.deletedAt);
     replaceTombstones(deleted);
     replaceLogRemovals(marks.removedCompletions);
-    const compute = (prev: Task[]): Task[] => {
+    // Une seule séance en cours après l'échange (une tâche commencée sur chaque téléphone) : les
+    // autres sont closes de la même façon partout, le temps n'est pas compté deux fois
+    const compute = (prev: Task[]): Task[] => closeOtherSessions(computeTasks(prev));
+    const computeTasks = (prev: Task[]): Task[] => {
       if (replace) {
         const mine = new Map(prev.map((t) => [t.id, t]));
         return data.tasks.map((t) => {
@@ -328,6 +333,9 @@ export function useTasks(
     if (tasksRef.current.find((t) => t.id === id)?.isDone) reopen(id);
     else markDone(id);
   };
+
+  // Rouvre une tâche terminée (« Annuler » d'une fin) ; sans effet si elle est déjà à faire
+  const reopenTask = (id: string) => reopen(id);
 
   // « Fait » depuis une notification : ne décoche jamais une tâche déjà terminée
   const completeTask = (id: string) => {
@@ -412,6 +420,19 @@ export function useTasks(
     );
   };
 
+  // « Commencer » : la tâche passe en cours, l'éventuelle autre tâche en cours est mise en pause
+  // (l'écran a d'abord demandé où elle en était : stopTask)
+  const startTask = (id: string) => {
+    const now = Date.now();
+    setTasks((prev) => startIn(prev, id, now));
+  };
+
+  // « J'arrête ici » : fin de la séance (temps cumulé) et avancement enregistré
+  const stopTask = (id: string, progress?: number) => {
+    const now = Date.now();
+    setTasks((prev) => pauseIn(prev, id, now, progress));
+  };
+
   return {
     tasks,
     isLoaded,
@@ -429,6 +450,7 @@ export function useTasks(
     moveTask,
     toggleDone,
     completeTask,
+    reopenTask,
     snoozeTask,
     setSnoozedUntil,
     removeTask,
@@ -438,6 +460,8 @@ export function useTasks(
     unarchiveTask,
     archiveTask,
     setWeekPriorities,
+    startTask,
+    stopTask,
     startTimer,
     toggleStep,
     completeStep,
